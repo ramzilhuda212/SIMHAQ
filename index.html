@@ -375,53 +375,52 @@
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-af-navy/10 text-af-navy border border-af-navy/15">
               <i class="fa-solid fa-users text-af-gold"></i> Login Multiuser
             </span>
-            <span id="loginConnBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+            <button type="button" id="loginConnBadge" onclick="showFirebaseHelpModal()" title="Klik untuk melihat status & panduan koneksi Firebase" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:opacity-90 transition cursor-pointer">
               <i class="fa-solid fa-circle-notch fa-spin"></i> Menghubungkan Cloud...
-            </span>
+            </button>
           </div>
         </div>
 
-        <div class="login-divider h-0.5 w-full bg-gradient-to-r from-transparent via-af-gold to-transparent"></div>
+        <div class="login-divider border-t border-slate-200"></div>
 
-        <form id="formLogin" class="text-left w-full">
+        <!-- Form Login Multiuser -->
+        <form id="formLogin" autocomplete="on">
           <div>
-            <label class="block text-xs sm:text-sm font-semibold text-af-navy mb-1">Username</label>
+            <label for="loginUsername" class="block text-xs font-bold text-af-navy uppercase tracking-wide mb-1">Username</label>
             <div class="relative">
-              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-af-navy/70">
-                <i class="fa-solid fa-user"></i>
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i class="fa-solid fa-user text-sm"></i>
               </span>
               <input
                 type="text"
                 id="loginUsername"
                 required
-                autocomplete="username"
-                placeholder="Masukkan username Anda"
-                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-af-navy focus:ring-2 focus:ring-af-navy/20 outline-none text-sm transition"
+                placeholder="Masukkan username"
+                class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 outline-none focus:border-af-navy focus:ring-2 focus:ring-af-navy/20 transition"
               >
             </div>
           </div>
 
           <div>
-            <label class="block text-xs sm:text-sm font-semibold text-af-navy mb-1">Password</label>
+            <label for="loginPassword" class="block text-xs font-bold text-af-navy uppercase tracking-wide mb-1">Password</label>
             <div class="relative">
-              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-af-navy/70">
-                <i class="fa-solid fa-lock"></i>
+              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <i class="fa-solid fa-lock text-sm"></i>
               </span>
               <input
                 type="password"
                 id="loginPassword"
                 required
-                autocomplete="current-password"
-                placeholder="Masukkan password Anda"
-                class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 focus:border-af-navy focus:ring-2 focus:ring-af-navy/20 outline-none text-sm transition"
+                placeholder="Masukkan password"
+                class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 outline-none focus:border-af-navy focus:ring-2 focus:ring-af-navy/20 transition"
               >
               <button
                 type="button"
                 onclick="toggleLoginPass()"
-                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-af-navy"
-                title="Tampilkan Password"
+                class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-af-navy transition"
+                title="Tampilkan / sembunyikan password"
               >
-                <i id="loginPassIcon" class="fa-solid fa-eye"></i>
+                <i id="loginPassIcon" class="fa-solid fa-eye text-sm"></i>
               </button>
             </div>
           </div>
@@ -429,139 +428,126 @@
           <button
             type="submit"
             id="btnLogin"
-            class="w-full py-2.5 sm:py-3 rounded-xl bg-af-navy hover:bg-af-navy-dark text-white hover:text-af-gold font-bold text-sm shadow-lg shadow-af-navy/20 transition flex items-center justify-center gap-2 mt-1"
+            class="w-full py-3 px-4 rounded-xl bg-af-navy hover:bg-af-navy-dark text-white hover:text-af-gold font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2"
           >
-            <i class="fa-solid fa-right-to-bracket"></i> MASUK SISTEM
+            <i class="fa-solid fa-right-to-bracket text-af-gold"></i>
+            <span>Masuk ke SIMHAQ</span>
           </button>
         </form>
 
-        <!-- Pemberitahuan Bantuan Lupa Username / Password -->
-        <div class="login-help-box w-full rounded-2xl bg-af-gold-light/70 border border-af-gold/40 text-left text-[11px] sm:text-xs text-slate-700 flex items-start gap-2.5">
-          <div class="w-7 h-7 rounded-full bg-af-navy text-af-gold flex items-center justify-center shrink-0 mt-0.5">
-            <i class="fa-solid fa-headset text-xs"></i>
+        <!-- Kotak Informasi Akun Bawaan -->
+        <div class="login-help-box rounded-xl bg-af-gold-light/70 border border-af-gold/40 text-[11px] sm:text-xs text-slate-700 leading-relaxed">
+          <div class="font-bold text-af-navy flex items-center gap-1.5 mb-1">
+            <i class="fa-solid fa-circle-info text-af-gold"></i> Akun Demo Default
           </div>
-          <div class="leading-relaxed">
-            <div class="font-bold text-af-navy mb-0.5">Lupa Username atau Password?</div>
-            Apabila mengalami kendala login atau lupa username dan password, silakan menghubungi <strong>Admin</strong> atau <strong>PJ Al-Qur'an</strong>.
+          <div class="grid grid-cols-1 gap-0.5 font-mono text-[11px]">
+            <div><strong>Admin:</strong> admin / admin123</div>
+            <div><strong>Ustaz:</strong> ustaz / 123456</div>
+            <div><strong>Ustazah:</strong> ustazah / 123456</div>
           </div>
         </div>
       </div>
-
     </div>
   </div>
 
-  <!-- ==================== VIEW 2: MAIN APPLICATION ==================== -->
-  <div id="appView" class="hidden min-h-screen flex flex-col">
-    <!-- TOP NAVBAR -->
-    <header class="sticky top-0 z-40 bg-af-navy text-white border-b-[3px] border-af-gold shadow-md px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+  <!-- ==================== VIEW 2: APLIKASI UTAMA ==================== -->
+  <div id="appView" class="hidden min-h-screen flex flex-col bg-af-bg">
+
+    <!-- NAVBAR ATAS -->
+    <header class="sticky top-0 z-40 h-16 bg-af-navy text-white border-b-2 border-af-gold shadow-lg flex items-center justify-between px-3 sm:px-5 gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <button
-          id="btnToggleSidebar"
+          type="button"
           onclick="toggleSidebar()"
-          class="p-2 rounded-lg border border-af-gold/40 text-af-gold hover:bg-af-navy-light transition"
-          title="Buka/Tutup Menu"
+          class="w-10 h-10 rounded-xl bg-white/10 hover:bg-af-gold hover:text-af-navy-dark flex items-center justify-center transition shrink-0"
+          title="Buka / Tutup Menu"
         >
-          <i class="fa-solid fa-bars text-lg"></i>
+          <i class="fa-solid fa-bars text-base"></i>
         </button>
-        <img
-          src="https://lh3.googleusercontent.com/d/1Zw8z1i2yixH-k6umwcDbOc7Xu6v3HTQl"
-          alt="Logo"
-          class="w-9 h-9 object-contain shrink-0"
-          onerror="this.onerror=null; this.src='https://placehold.co/48x48/0F2042/F5B11D?text=AF';"
-        >
+
+        <div class="w-9 h-9 rounded-xl bg-white p-1 shrink-0 hidden sm:flex items-center justify-center shadow">
+          <img
+            src="https://lh3.googleusercontent.com/d/1Zw8z1i2yixH-k6umwcDbOc7Xu6v3HTQl"
+            alt="Logo Al Firdaus"
+            class="w-full h-full object-contain"
+            onerror="this.onerror=null; this.src='https://placehold.co/80x80/0F2042/F5B11D?text=AF';"
+          >
+        </div>
+
         <div class="min-w-0">
-          <div class="font-extrabold text-af-gold text-sm sm:text-lg leading-tight truncate">SIMHAQ AL FIRDAUS</div>
-          <div class="flex items-center gap-2 text-[11px] text-slate-300">
-            <span id="navbarTahunPelajaran" class="truncate">TP: 2026/2027 - Ganjil</span>
-            <span id="navbarSyncStatus" class="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-              <i class="fa-solid fa-cloud"></i> Online
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-sm sm:text-base tracking-tight truncate">SIMHAQ AL FIRDAUS</span>
+            <span id="navbarSyncStatus" class="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              <i class="fa-solid fa-wifi"></i> Lokal
             </span>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] text-slate-300">
+            <span id="currentDateDisplay" class="truncate"></span>
+            <span id="navbarTahunPelajaran" class="hidden md:inline-flex px-1.5 py-0.5 rounded bg-white/10 text-af-gold font-bold text-[10px]">TP: 2026/2027 - Ganjil</span>
           </div>
         </div>
       </div>
 
-      <!-- Jam & Tanggal Realtime (Masehi / Hijriyah) -->
-      <div class="shrink-0">
-        <div
-          id="currentDateDisplay"
-          class="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-af-navy-dark/90 border border-af-gold text-xs sm:text-sm font-mono font-bold shadow-sm whitespace-nowrap"
-        >
-          <i class="fa-solid fa-clock text-af-gold mr-1"></i> Memuat...
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="text-right hidden sm:block">
+          <div id="userInfoName" class="text-xs sm:text-sm font-bold text-white leading-tight">-</div>
+          <div id="userInfoRole" class="text-[11px] font-semibold text-af-gold leading-tight">-</div>
         </div>
+        <button
+          type="button"
+          onclick="logout()"
+          class="w-9 h-9 sm:w-auto sm:px-3 rounded-xl bg-white/10 hover:bg-red-600 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5"
+          title="Keluar Sistem"
+        >
+          <i class="fa-solid fa-right-from-bracket text-af-gold"></i>
+          <span class="hidden md:inline">Keluar</span>
+        </button>
       </div>
     </header>
 
-    <!-- LAYOUT WRAPPER -->
-    <div class="flex flex-1 relative">
+    <!-- LAYOUT SIDEBAR + KONTEN -->
+    <div class="flex flex-1 min-h-0 relative">
       <!-- Backdrop Mobile -->
-      <div id="sidebarBackdrop" onclick="toggleSidebar()" class="hidden fixed inset-0 bg-black/50 z-40 lg:hidden"></div>
+      <div id="sidebarBackdrop" onclick="toggleSidebar()" class="hidden fixed inset-0 z-20 bg-black/50 lg:hidden"></div>
 
-      <!-- SIDEBAR -->
-      <aside
-        id="mainSidebar"
-        class="fixed lg:sticky top-0 lg:top-[61px] left-0 z-50 lg:z-30 w-64 h-screen lg:h-[calc(100vh-61px)] bg-gradient-to-b from-af-navy-dark to-af-navy text-white border-r-[3px] border-af-gold flex flex-col p-4 transition-all duration-300 -translate-x-full lg:translate-x-0 shrink-0"
-      >
-        <!-- Header Mobile Sidebar -->
-        <div class="flex items-center justify-between pb-3 mb-3 border-b border-af-gold/40 lg:hidden">
-          <div class="flex items-center gap-2">
-            <img
-              src="https://lh3.googleusercontent.com/d/1Zw8z1i2yixH-k6umwcDbOc7Xu6v3HTQl"
-              alt="Logo"
-              class="w-8 h-8 object-contain"
-              onerror="this.onerror=null; this.src='https://placehold.co/48x48/0F2042/F5B11D?text=AF';"
-            >
-            <div>
-              <div class="font-bold text-af-gold text-sm leading-none">SIMHAQ</div>
-              <div class="text-[10px] text-slate-300">SIT &amp; Ponpes Al Firdaus</div>
-            </div>
-          </div>
-          <button onclick="toggleSidebar()" class="text-white hover:text-af-gold p-1.5">
-            <i class="fa-solid fa-xmark text-lg"></i>
+      <!-- SIDEBAR NAVIGASI -->
+      <aside id="mainSidebar" class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-64 shrink-0 bg-af-navy text-white flex flex-col p-3.5 border-r-2 border-af-gold/40 shadow-xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+        <nav class="flex-1 overflow-y-auto space-y-1.5">
+          <button type="button" onclick="switchTab('dashboard', this)" class="nav-item-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition bg-af-navy-light text-af-gold border-l-4 border-af-gold">
+            <i class="fa-solid fa-gauge-high w-5 text-center"></i>
+            <span>Dashboard</span>
           </button>
-        </div>
-
-        <!-- Info User Login -->
-        <div id="userInfoBox" class="p-3 rounded-xl bg-white/10 border border-white/15 mb-4">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-full bg-af-gold/20 border border-af-gold flex items-center justify-center text-af-gold shrink-0">
-              <i class="fa-solid fa-user-tie"></i>
-            </div>
-            <div class="min-w-0">
-              <div id="userInfoName" class="text-sm font-bold text-white truncate">Admin</div>
-              <div id="userInfoRole" class="text-[11px] text-af-gold font-semibold uppercase tracking-wider">Admin</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Menu Navigasi -->
-        <nav class="flex-1 space-y-1 overflow-y-auto pr-1">
-          <button onclick="switchTab('dashboard', this)" data-tab="dashboard" class="nav-item-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition bg-af-navy-light text-af-gold border-l-4 border-af-gold">
-            <i class="fa-solid fa-chart-line w-5 text-center text-af-gold"></i> Dashboard
+          <button type="button" onclick="switchTab('santri', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+            <i class="fa-solid fa-user-graduate w-5 text-center"></i>
+            <span>Data Santri</span>
           </button>
-          <button onclick="switchTab('santri', this)" data-tab="santri" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-            <i class="fa-solid fa-users w-5 text-center text-af-gold"></i> Data Santri (Excel)
+          <button type="button" onclick="switchTab('presensi', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+            <i class="fa-solid fa-clipboard-check w-5 text-center"></i>
+            <span>Presensi Halaqah</span>
           </button>
-          <button onclick="switchTab('presensi', this)" data-tab="presensi" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-            <i class="fa-solid fa-clipboard-user w-5 text-center text-af-gold"></i> Presensi Halaqah
+          <button type="button" onclick="switchTab('setoran', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+            <i class="fa-solid fa-book-quran w-5 text-center"></i>
+            <span>Setoran &amp; Murajaah</span>
           </button>
-          <button onclick="switchTab('setoran', this)" data-tab="setoran" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-            <i class="fa-solid fa-book-quran w-5 text-center text-af-gold"></i> Setoran &amp; Murajaah
+          <button type="button" onclick="switchTab('laporan', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+            <i class="fa-solid fa-chart-column w-5 text-center"></i>
+            <span>Laporan Capaian</span>
           </button>
-          <button onclick="switchTab('laporan', this)" data-tab="laporan" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-            <i class="fa-solid fa-file-invoice w-5 text-center text-af-gold"></i> Laporan Capaian
+          <button type="button" onclick="switchTab('tasmi', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+            <i class="fa-solid fa-award w-5 text-center"></i>
+            <span>Tasmi' &amp; Sertifikasi</span>
           </button>
-          <button onclick="switchTab('tasmi', this)" data-tab="tasmi" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-            <i class="fa-solid fa-award w-5 text-center text-af-gold"></i> Tasmi' &amp; Sertifikasi
-          </button>
-          <button onclick="switchTab('rapor', this)" data-tab="rapor" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-            <i class="fa-solid fa-scroll w-5 text-center text-af-gold"></i> Rapor Hafalan
+          <button type="button" onclick="switchTab('rapor', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+            <i class="fa-solid fa-scroll w-5 text-center"></i>
+            <span>Rapor Hafalan</span>
           </button>
 
           <!-- Menu Khusus Admin -->
-          <div id="adminMenuDivider" class="hidden pt-3 mt-3 border-t border-white/15">
-            <div class="px-3 text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-1.5">Khusus Admin</div>
-            <button onclick="switchTab('pengaturan', this)" data-tab="pengaturan" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-              <i class="fa-solid fa-gear w-5 text-center text-af-gold"></i> Pengaturan Sistem
+          <div id="adminMenuDivider" class="hidden pt-2 mt-2 border-t border-white/15 space-y-1.5">
+            <div class="px-3.5 text-[10px] font-bold uppercase tracking-wider text-af-gold/80">Administrasi</div>
+            <button type="button" onclick="switchTab('pengaturan', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+              <i class="fa-solid fa-gear w-5 text-center"></i>
+              <span>Pengaturan Sistem</span>
             </button>
           </div>
         </nav>
@@ -2034,7 +2020,8 @@ service cloud.firestore {
     // 1. STATE GLOBAL & KONFIGURASI FIREBASE
     // =========================================================================
     // Namespace path data di Firestore (berbeda dengan appId di dalam firebaseConfig)
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'simhaq-alfirdaus-v2';
+    const DEFAULT_APP_ID = 'simhaq-alfirdaus-v2';
+    let appId = DEFAULT_APP_ID;
 
     // LINK APLIKASI TASMI' EKSTERNAL (Silakan sisipkan URL Aplikasi Tasmi' Anda di dalam tanda kutip berikut)
     const TASMI_APP_URL = "";
@@ -2328,40 +2315,41 @@ service cloud.firestore {
 
     // Terjemahkan kode error Firebase ke panduan Bahasa Indonesia yang mudah diikuti
     function diagnoseFirebaseError(err) {
-      const code = String(err?.code || '');
+      const code = String(err?.code || '').toLowerCase();
       const msg = String(err?.message || err || 'Terjadi kesalahan koneksi.');
+      const lowerMsg = msg.toLowerCase();
 
       if (code.includes('operation-not-allowed')) {
         return {
-          code,
+          code: 'operation-not-allowed',
           title: 'Anonymous Auth Belum Diaktifkan',
           message: 'Buka Firebase Console → Build → Authentication → Sign-in method → klik Anonymous → Aktifkan (Enable) → Save.'
         };
       }
       if (code.includes('configuration-not-found')) {
         return {
-          code,
+          code: 'configuration-not-found',
           title: 'Firebase Authentication Belum Disiapkan',
           message: 'Buka Firebase Console → Build → Authentication → klik tombol "Get started", lalu aktifkan metode Sign-in Anonymous.'
         };
       }
-      if (code.includes('permission-denied')) {
+      if (code.includes('permission-denied') || lowerMsg.includes('missing or insufficient permissions')) {
         return {
-          code,
+          code: 'permission-denied',
           title: 'Akses Database Firestore Ditolak',
-          message: 'Buka Firebase Console → Firestore Database → tab Rules → salin & tempel Firestore Rules di panel ini lalu klik Publish.'
+          message: `Buka Firebase Console (${activeFirebaseConfig?.projectId || 'project Anda'}) → Build → Firestore Database → tab Rules → tempel aturan untuk path artifacts/${appId}/public/data/{document=**} lalu klik Publish. Sementara ini aplikasi berjalan dalam Mode Lokal.`
         };
       }
       if (code.includes('invalid-api-key')) {
         return {
-          code,
+          code: 'invalid-api-key',
           title: 'API Key Tidak Valid',
           message: 'Periksa kembali nilai apiKey dari Firebase Console → Project Settings → Your apps (Web App).'
         };
       }
       if (code.includes('project-not-found') || code.includes('network-request-failed')) {
         return {
-          code,
+          code: code || 'network-error',
           title: 'Gagal Terhubung ke Server Firebase',
           message: `Periksa koneksi internet dan pastikan Project ID sudah benar. Detail: ${msg}`
         };
@@ -2372,6 +2360,108 @@ service cloud.firestore {
         message: msg
       };
     }
+
+    function getFirestoreRulesText() {
+      return [
+        "rules_version = '2';",
+        'service cloud.firestore {',
+        '  match /databases/{database}/documents {',
+        `    match /artifacts/${appId}/public/data/{document=**} {`,
+        '      allow read, write: if request.auth != null;',
+        '    }',
+        '  }',
+        '}'
+      ].join('\n');
+    }
+
+    function escapeHtmlSafe(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+    }
+
+    // Modal panduan & salin cepat Firestore Rules (dapat dibuka langsung dari badge status login)
+    window.showFirebaseHelpModal = function () {
+      const rules = getFirestoreRulesText();
+      if (firebaseDiagnostic?.type === 'ok') {
+        Swal.fire({
+          icon: 'success',
+          title: 'Terhubung ke Firebase Cloud',
+          html: `<div class="text-left text-xs text-slate-600 space-y-1.5">
+            <div><strong>Project ID:</strong> <code class="font-mono">${escapeHtmlSafe(activeFirebaseConfig?.projectId || '-')}</code></div>
+            <div><strong>Namespace Data:</strong> <code class="font-mono">artifacts/${escapeHtmlSafe(appId)}/public/data/</code></div>
+            <div><strong>Auth UID:</strong> <code class="font-mono">${escapeHtmlSafe(firebaseUser?.uid || '-')}</code></div>
+          </div>`,
+          confirmButtonColor: '#0F2042'
+        });
+        return;
+      }
+
+      const isPerm = firebaseDiagnostic?.code === 'permission-denied';
+      const title = escapeHtmlSafe(firebaseDiagnostic?.title || 'Status Koneksi Firebase');
+      const msg = escapeHtmlSafe(firebaseDiagnostic?.message || 'Aplikasi sedang berjalan dalam Mode Lokal.');
+
+      Swal.fire({
+        icon: isPerm ? 'warning' : 'info',
+        title,
+        html: `
+          <div class="text-left text-xs text-slate-700 space-y-3">
+            <p class="leading-relaxed">${msg}</p>
+            ${isPerm ? `
+              <div class="rounded-xl bg-slate-900 text-emerald-300 p-3 font-mono text-[11px] overflow-x-auto leading-relaxed">
+                <pre id="modalFirestoreRules" class="m-0">${escapeHtmlSafe(rules)}</pre>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="btnCopyRulesModal" class="px-3 py-1.5 rounded-lg bg-af-gold hover:bg-af-gold-hover text-af-navy-dark font-bold text-xs">
+                  <i class="fa-regular fa-copy mr-1"></i> Salin Firestore Rules
+                </button>
+                <span id="copyRulesFeedback" class="text-[11px] font-semibold text-emerald-700"></span>
+              </div>
+              <p class="text-[11px] text-slate-500">
+                Pastikan juga di <strong>Authentication → Sign-in method</strong>, metode <strong>Anonymous</strong> sudah diaktifkan (Enable).
+              </p>
+            ` : ''}
+          </div>
+        `,
+        showCancelButton: isPerm,
+        confirmButtonText: isPerm ? 'Coba Hubungkan Lagi' : 'Tutup',
+        cancelButtonText: 'Lanjut Mode Lokal',
+        confirmButtonColor: '#0F2042',
+        didOpen: () => {
+          const copyBtn = document.getElementById('btnCopyRulesModal');
+          if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+              const ta = document.createElement('textarea');
+              ta.value = rules;
+              ta.setAttribute('readonly', '');
+              ta.style.position = 'fixed';
+              ta.style.left = '-9999px';
+              const container = Swal.getPopup() || document.body;
+              container.appendChild(ta);
+              ta.select();
+              let ok = false;
+              try {
+                ok = document.execCommand('copy');
+              } catch (_) {}
+              container.removeChild(ta);
+              const fb = document.getElementById('copyRulesFeedback');
+              if (fb) {
+                fb.textContent = ok ? 'Rules tersalin! Tempel lalu klik Publish.' : 'Gagal menyalin, blok manual teks di atas.';
+              }
+            });
+          }
+        }
+      }).then((result) => {
+        if (isPerm && result.isConfirmed) {
+          const retryCfg = activeFirebaseSource === 'Form Pengaturan (Perangkat Ini)' ? activeFirebaseConfig : null;
+          initFirebase(retryCfg);
+        }
+      });
+    };
 
     function resolveFirebaseConfig(customConfig = null) {
       if (customConfig && customConfig.apiKey && customConfig.projectId) {
@@ -2412,6 +2502,10 @@ service cloud.firestore {
       if (uidEl) uidEl.textContent = firebaseUser ? firebaseUser.uid : '-';
       if (pathEl) pathEl.textContent = `artifacts/${appId}/public/data/`;
 
+      // Pastikan blok Firestore Rules selalu sesuai dengan appId aktif
+      const rulesEl = document.getElementById('firestoreRulesCode');
+      if (rulesEl) rulesEl.textContent = getFirestoreRulesText();
+
       if (countEl) {
         const totalDocs = state.users.length + state.santri.length + state.presensi.length +
           state.setoran.length + state.tasmi.length + state.archives.length + 1;
@@ -2435,7 +2529,10 @@ service cloud.firestore {
           iconEl.className = `mt-0.5 text-base shrink-0 ${
             isOk ? 'fa-solid fa-circle-check text-emerald-600' : isWarn ? 'fa-solid fa-triangle-exclamation text-amber-600' : 'fa-solid fa-circle-xmark text-red-600'
           }`;
-          textEl.innerHTML = `<div class="font-bold">${firebaseDiagnostic.title}</div><div class="mt-0.5">${firebaseDiagnostic.message}</div>`;
+          const quickAction = firebaseDiagnostic.code === 'permission-denied'
+            ? `<button type="button" onclick="copyFirestoreRules()" class="mt-2 px-2.5 py-1 rounded-lg bg-af-navy text-af-gold text-[11px] font-bold hover:bg-af-navy-dark transition"><i class="fa-regular fa-copy mr-1"></i>Salin Rules Sekarang</button>`
+            : '';
+          textEl.innerHTML = `<div class="font-bold">${escapeHtmlSafe(firebaseDiagnostic.title)}</div><div class="mt-0.5">${escapeHtmlSafe(firebaseDiagnostic.message)}</div>${quickAction}`;
         }
       }
 
@@ -2478,9 +2575,17 @@ service cloud.firestore {
         activeFirebaseConfig = config;
         activeFirebaseSource = source;
 
+        // Pastikan namespace Firestore selalu cocok dengan Rules project milik pengguna.
+        // __app_id dari lingkungan preview hanya dipakai saat memakai konfigurasi preview otomatis.
+        const isEnvConfig = source === 'Lingkungan Preview Otomatis';
+        appId = (isEnvConfig && typeof __app_id !== 'undefined' && __app_id)
+          ? String(__app_id)
+          : DEFAULT_APP_ID;
+
         if (!config || !config.projectId) {
           firebaseDiagnostic = {
             type: 'warn',
+            code: 'unconfigured',
             title: 'Berjalan dalam Mode Lokal (Belum Terhubung ke Firestore)',
             message: 'Ikuti 5 langkah panduan di bawah lalu masukkan konfigurasi Firebase Web App Anda agar data tersimpan online dan bisa diakses siapapun.'
           };
@@ -2499,13 +2604,17 @@ service cloud.firestore {
         auth = getAuth(firebaseApp);
 
         // RULE 3: Autentikasi terlebih dahulu sebelum membaca/menulis Firestore
-        const isEnvConfig = source === 'Lingkungan Preview Otomatis';
         if (isEnvConfig && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           await signInWithCustomToken(auth, __initial_auth_token);
         } else {
           await signInAnonymously(auth);
         }
         firebaseUser = auth.currentUser;
+
+        // Pastikan ID token auth sudah siap sebelum query pertama ke Firestore
+        if (firebaseUser) {
+          await firebaseUser.getIdToken();
+        }
 
         // Seed data awal jika database baru/kosong
         await seedInitialDataIfEmpty();
@@ -2515,6 +2624,7 @@ service cloud.firestore {
 
         firebaseDiagnostic = {
           type: 'ok',
+          code: 'ok',
           title: `Terhubung Penuh ke Firestore (${config.projectId})`,
           message: `Semua perubahan data otomatis tersinkronisasi real-time via Firebase. Sumber: ${source}.`
         };
@@ -2522,14 +2632,22 @@ service cloud.firestore {
         refreshFirebaseDiagnosticUI();
         return { ok: true, projectId: config.projectId };
       } catch (err) {
-        console.error('Firebase Init Error:', err);
+        // Putuskan referensi Firestore & listener agar operasi CRUD otomatis fallback ke Mode Lokal
+        unsubscribers.forEach(fn => { try { fn(); } catch (_) {} });
+        unsubscribers = [];
+        db = null;
+        auth = null;
+        firebaseUser = null;
+
         const diag = diagnoseFirebaseError(err);
+        console.warn(`Firebase Init Notice (${diag.code}):`, diag.title, '-', diag.message);
         firebaseDiagnostic = {
           type: 'err',
+          code: diag.code,
           title: diag.title,
           message: diag.message
         };
-        updateConnectionBadges(false, diag.title);
+        updateConnectionBadges(false, diag.code === 'permission-denied' ? 'Mode Lokal (Cek Rules)' : diag.title);
         refreshFirebaseDiagnosticUI();
         return { ok: false, title: diag.title, message: diag.message, code: diag.code };
       }
@@ -2542,8 +2660,8 @@ service cloud.firestore {
 
       if (isOnline) {
         if (loginBadge) {
-          loginBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-          loginBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${text}`;
+          loginBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:opacity-90 transition cursor-pointer';
+          loginBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${escapeHtmlSafe(text)}`;
         }
         if (navBadge) {
           navBadge.className = 'hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
@@ -2555,8 +2673,8 @@ service cloud.firestore {
         }
       } else {
         if (loginBadge) {
-          loginBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
-          loginBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${text}`;
+          loginBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 hover:opacity-90 transition cursor-pointer';
+          loginBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${escapeHtmlSafe(text)}`;
         }
         if (navBadge) {
           navBadge.className = 'hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30';
@@ -2564,7 +2682,7 @@ service cloud.firestore {
         }
         if (fbBadge) {
           fbBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200';
-          fbBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${text}`;
+          fbBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${escapeHtmlSafe(text)}`;
         }
       }
     }
@@ -2598,14 +2716,24 @@ service cloud.firestore {
     }
 
     function handleFirestoreListenerError(colName, err) {
-      console.error(`Error snapshot ${colName}:`, err);
       const diag = diagnoseFirebaseError(err);
+      console.warn(`Snapshot "${colName}" (${diag.code}):`, diag.title, '-', diag.message);
+
+      // Hentikan listener lain & beralih ke Mode Lokal jika akses ditolak agar tidak memicu spam error
+      if (diag.code === 'permission-denied') {
+        unsubscribers.forEach(fn => { try { fn(); } catch (_) {} });
+        unsubscribers = [];
+        db = null;
+        firebaseUser = null;
+      }
+
       firebaseDiagnostic = {
         type: 'err',
+        code: diag.code,
         title: `Gangguan Koleksi "${colName}": ${diag.title}`,
         message: diag.message
       };
-      updateConnectionBadges(false, diag.title);
+      updateConnectionBadges(false, diag.code === 'permission-denied' ? 'Mode Lokal (Cek Rules)' : diag.title);
       refreshFirebaseDiagnosticUI();
     }
 
@@ -4093,8 +4221,8 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
 
       try {
         const nowTs = Date.now();
+        // Loop penyimpanan data presensi setiap santri sesuai filter halaqah
         for (const s of list) {
-          // Susun catatan presensi per santri untuk sesi & halaqah yang dipilih
           const record = {
             tanggal,
             jam,
@@ -4104,7 +4232,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
             namaSantri: s.nama,
             kelas: s.kelas,
             jenjang: s.jenjang,
-            kelompok: s.kelompok || 'Reguler',
+            kelompok: s.kelompok,
             status: state.draftPresensiStatus[s.id] || 'Hadir',
             penginput: state.currentUser ? state.currentUser.name : 'Admin',
             tahunPelajaran: state.settings.activeYear,
@@ -4118,18 +4246,17 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
           }
         }
 
-        // Kosongkan status sementara & perbarui tampilan
-        state.draftPresensiStatus = {};
+        // Perbarui tampilan secara lokal jika belum terhubung ke Firestore
         if (!db || !firebaseUser) {
           renderAllViews();
-        } else {
-          renderPresensiInputTable();
         }
+        state.draftPresensiStatus = {};
+        renderPresensiInputTable();
 
         Swal.fire({
           icon: 'success',
           title: 'Presensi Tersimpan!',
-          text: `Presensi ${list.length} santri pada Halaqah ${halaqah} (${sesi}) pukul ${jam} berhasil dicatat.`,
+          text: `${list.length} data presensi (${halaqah} — ${sesi}) pukul ${jam} WIB berhasil disimpan.`,
           confirmButtonColor: '#0F2042'
         });
       } catch (err) {
@@ -5277,7 +5404,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
     };
 
     window.copyFirestoreRules = function () {
-      const rules = document.getElementById('firestoreRulesCode')?.textContent || '';
+      const rules = getFirestoreRulesText();
       copyTextSafe(rules, 'Firestore Rules Tersalin!', 'Tempel di Firebase Console → Firestore Database → tab Rules → klik Publish.');
     };
 
@@ -5328,20 +5455,30 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
     };
 
     window.testFirebaseConnection = async function () {
-      if (!db || !firebaseUser) {
-        Swal.fire({ icon: 'warning', title: 'Belum Terhubung', text: 'Isi konfigurasi Firebase lalu klik Simpan & Hubungkan terlebih dahulu.', confirmButtonColor: '#0F2042' });
-        return;
-      }
       Swal.fire({ title: 'Menguji baca/tulis Firestore...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      // Jika sebelumnya gagal/Mode Lokal (mis. setelah Rules baru saja di-Publish), coba hubungkan ulang
+      if (!db || !firebaseUser) {
+        const retryCfg = activeFirebaseSource === 'Form Pengaturan (Perangkat Ini)' ? activeFirebaseConfig : null;
+        const res = await initFirebase(retryCfg);
+        if (!res || !res.ok) {
+          Swal.fire({
+            icon: 'error',
+            title: res?.title || 'Belum Terhubung',
+            text: res?.message || 'Isi konfigurasi Firebase lalu klik Simpan & Hubungkan terlebih dahulu.',
+            confirmButtonColor: '#0F2042'
+          });
+          return;
+        }
+      }
       try {
         const snap = await getDocs(getColRef('settings'));
         const statusMsg = `Koneksi baca Firestore berhasil (${snap.size} dokumen konfigurasi ditemukan) pada project ${activeFirebaseConfig?.projectId}.`;
-        firebaseDiagnostic = { type: 'ok', title: 'Uji Koneksi Berhasil', message: statusMsg };
+        firebaseDiagnostic = { type: 'ok', code: 'ok', title: 'Uji Koneksi Berhasil', message: statusMsg };
         refreshFirebaseDiagnosticUI();
         Swal.fire({ icon: 'success', title: 'Koneksi Sehat!', text: statusMsg, confirmButtonColor: '#0F2042' });
       } catch (err) {
         const diag = diagnoseFirebaseError(err);
-        firebaseDiagnostic = { type: 'err', title: diag.title, message: diag.message };
+        firebaseDiagnostic = { type: 'err', code: diag.code, title: diag.title, message: diag.message };
         refreshFirebaseDiagnosticUI();
         Swal.fire({ icon: 'error', title: diag.title, text: diag.message, confirmButtonColor: '#0F2042' });
       }
