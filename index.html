@@ -381,43 +381,45 @@
           </div>
         </div>
 
-        <div class="login-divider border-t border-slate-200"></div>
+        <div class="login-divider h-0.5 w-full bg-gradient-to-r from-transparent via-af-gold to-transparent"></div>
 
         <!-- Form Login Multiuser -->
-        <form id="formLogin" autocomplete="on">
+        <form id="formLogin" class="text-left w-full" autocomplete="on">
           <div>
-            <label for="loginUsername" class="block text-xs font-bold text-af-navy uppercase tracking-wide mb-1">Username</label>
+            <label for="loginUsername" class="block text-xs sm:text-sm font-semibold text-af-navy mb-1">Username</label>
             <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-af-navy/70">
                 <i class="fa-solid fa-user text-sm"></i>
               </span>
               <input
                 type="text"
                 id="loginUsername"
                 required
-                placeholder="Masukkan username"
-                class="w-full pl-10 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 outline-none focus:border-af-navy focus:ring-2 focus:ring-af-navy/20 transition"
+                autocomplete="username"
+                placeholder="Masukkan username Anda"
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 outline-none focus:border-af-navy focus:ring-2 focus:ring-af-navy/20 transition"
               >
             </div>
           </div>
 
           <div>
-            <label for="loginPassword" class="block text-xs font-bold text-af-navy uppercase tracking-wide mb-1">Password</label>
+            <label for="loginPassword" class="block text-xs sm:text-sm font-semibold text-af-navy mb-1">Password</label>
             <div class="relative">
-              <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-af-navy/70">
                 <i class="fa-solid fa-lock text-sm"></i>
               </span>
               <input
                 type="password"
                 id="loginPassword"
                 required
-                placeholder="Masukkan password"
+                autocomplete="current-password"
+                placeholder="Masukkan password Anda"
                 class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm font-medium text-slate-800 outline-none focus:border-af-navy focus:ring-2 focus:ring-af-navy/20 transition"
               >
               <button
                 type="button"
                 onclick="toggleLoginPass()"
-                class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-af-navy transition"
+                class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-af-navy transition"
                 title="Tampilkan / sembunyikan password"
               >
                 <i id="loginPassIcon" class="fa-solid fa-eye text-sm"></i>
@@ -428,22 +430,21 @@
           <button
             type="submit"
             id="btnLogin"
-            class="w-full py-3 px-4 rounded-xl bg-af-navy hover:bg-af-navy-dark text-white hover:text-af-gold font-extrabold text-sm shadow-md transition flex items-center justify-center gap-2"
+            class="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-af-navy hover:bg-af-navy-dark text-white hover:text-af-gold font-extrabold text-sm shadow-lg shadow-af-navy/20 transition flex items-center justify-center gap-2 mt-1"
           >
             <i class="fa-solid fa-right-to-bracket text-af-gold"></i>
-            <span>Masuk ke SIMHAQ</span>
+            <span>MASUK SISTEM</span>
           </button>
         </form>
 
-        <!-- Kotak Informasi Akun Bawaan -->
-        <div class="login-help-box rounded-xl bg-af-gold-light/70 border border-af-gold/40 text-[11px] sm:text-xs text-slate-700 leading-relaxed">
-          <div class="font-bold text-af-navy flex items-center gap-1.5 mb-1">
-            <i class="fa-solid fa-circle-info text-af-gold"></i> Akun Demo Default
+        <!-- Pemberitahuan Bantuan Lupa Username & Password -->
+        <div class="login-help-box w-full rounded-2xl bg-af-gold-light/70 border border-af-gold/40 text-left text-[11px] sm:text-xs text-slate-700 flex items-start gap-2.5">
+          <div class="w-7 h-7 rounded-full bg-af-navy text-af-gold flex items-center justify-center shrink-0 mt-0.5">
+            <i class="fa-solid fa-bell text-xs"></i>
           </div>
-          <div class="grid grid-cols-1 gap-0.5 font-mono text-[11px]">
-            <div><strong>Admin:</strong> admin / admin123</div>
-            <div><strong>Ustaz:</strong> ustaz / 123456</div>
-            <div><strong>Ustazah:</strong> ustazah / 123456</div>
+          <div class="leading-relaxed">
+            <div class="font-bold text-af-navy mb-0.5">Pemberitahuan</div>
+            Jika lupa <strong>Username</strong> dan <strong>Password</strong>, silakan menghubungi <strong>Admin</strong> atau <strong>PJ Al-Qur'an</strong>.
           </div>
         </div>
       </div>
@@ -454,99 +455,125 @@
   <div id="appView" class="hidden min-h-screen flex flex-col bg-af-bg">
 
     <!-- NAVBAR ATAS -->
-    <header class="sticky top-0 z-40 h-16 bg-af-navy text-white border-b-2 border-af-gold shadow-lg flex items-center justify-between px-3 sm:px-5 gap-3">
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+    <header class="sticky top-0 z-40 bg-af-navy text-white border-b-[3px] border-af-gold shadow-md px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
         <button
           type="button"
+          id="btnToggleSidebar"
           onclick="toggleSidebar()"
-          class="w-10 h-10 rounded-xl bg-white/10 hover:bg-af-gold hover:text-af-navy-dark flex items-center justify-center transition shrink-0"
+          class="p-2 rounded-lg border border-af-gold/40 text-af-gold hover:bg-af-navy-light transition shrink-0"
           title="Buka / Tutup Menu"
         >
-          <i class="fa-solid fa-bars text-base"></i>
+          <i class="fa-solid fa-bars text-lg"></i>
         </button>
 
-        <div class="w-9 h-9 rounded-xl bg-white p-1 shrink-0 hidden sm:flex items-center justify-center shadow">
-          <img
-            src="https://lh3.googleusercontent.com/d/1Zw8z1i2yixH-k6umwcDbOc7Xu6v3HTQl"
-            alt="Logo Al Firdaus"
-            class="w-full h-full object-contain"
-            onerror="this.onerror=null; this.src='https://placehold.co/80x80/0F2042/F5B11D?text=AF';"
-          >
-        </div>
+        <img
+          src="https://lh3.googleusercontent.com/d/1Zw8z1i2yixH-k6umwcDbOc7Xu6v3HTQl"
+          alt="Logo Al Firdaus"
+          class="w-9 h-9 object-contain shrink-0"
+          onerror="this.onerror=null; this.src='https://placehold.co/48x48/0F2042/F5B11D?text=AF';"
+        >
 
         <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-sm sm:text-base tracking-tight truncate">SIMHAQ AL FIRDAUS</span>
-            <span id="navbarSyncStatus" class="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30">
-              <i class="fa-solid fa-wifi"></i> Lokal
-            </span>
-          </div>
+          <div class="font-extrabold text-af-gold text-sm sm:text-lg leading-tight truncate">SIMHAQ AL FIRDAUS</div>
           <div class="flex items-center gap-2 text-[11px] text-slate-300">
-            <span id="currentDateDisplay" class="truncate"></span>
-            <span id="navbarTahunPelajaran" class="hidden md:inline-flex px-1.5 py-0.5 rounded bg-white/10 text-af-gold font-bold text-[10px]">TP: 2026/2027 - Ganjil</span>
+            <span id="navbarTahunPelajaran" class="truncate">TP: 2026/2027 - Ganjil</span>
+            <button type="button" id="navbarSyncStatus" onclick="showFirebaseHelpModal()" title="Lihat status koneksi Firebase" class="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-400/30 cursor-pointer hover:opacity-90 transition">
+              <i class="fa-solid fa-wifi"></i> Lokal
+            </button>
           </div>
         </div>
       </div>
 
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="text-right hidden sm:block">
-          <div id="userInfoName" class="text-xs sm:text-sm font-bold text-white leading-tight">-</div>
-          <div id="userInfoRole" class="text-[11px] font-semibold text-af-gold leading-tight">-</div>
-        </div>
-        <button
-          type="button"
-          onclick="logout()"
-          class="w-9 h-9 sm:w-auto sm:px-3 rounded-xl bg-white/10 hover:bg-red-600 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5"
-          title="Keluar Sistem"
+      <!-- Jam & Tanggal Realtime (Masehi / Hijriyah) -->
+      <div class="shrink-0">
+        <div
+          id="currentDateDisplay"
+          class="px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-af-navy-dark/90 border border-af-gold text-xs sm:text-sm font-mono font-bold shadow-sm whitespace-nowrap"
         >
-          <i class="fa-solid fa-right-from-bracket text-af-gold"></i>
-          <span class="hidden md:inline">Keluar</span>
-        </button>
+          <i class="fa-solid fa-clock text-af-gold mr-1"></i> Memuat...
+        </div>
       </div>
     </header>
 
     <!-- LAYOUT SIDEBAR + KONTEN -->
     <div class="flex flex-1 min-h-0 relative">
       <!-- Backdrop Mobile -->
-      <div id="sidebarBackdrop" onclick="toggleSidebar()" class="hidden fixed inset-0 z-20 bg-black/50 lg:hidden"></div>
+      <div id="sidebarBackdrop" onclick="toggleSidebar()" class="hidden fixed inset-0 z-40 bg-black/50 lg:hidden"></div>
 
       <!-- SIDEBAR NAVIGASI -->
-      <aside id="mainSidebar" class="fixed lg:sticky top-16 left-0 z-30 h-[calc(100vh-4rem)] w-64 shrink-0 bg-af-navy text-white flex flex-col p-3.5 border-r-2 border-af-gold/40 shadow-xl transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
-        <nav class="flex-1 overflow-y-auto space-y-1.5">
-          <button type="button" onclick="switchTab('dashboard', this)" class="nav-item-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition bg-af-navy-light text-af-gold border-l-4 border-af-gold">
-            <i class="fa-solid fa-gauge-high w-5 text-center"></i>
+      <aside
+        id="mainSidebar"
+        class="fixed lg:sticky top-0 lg:top-[61px] left-0 z-50 lg:z-30 w-64 h-screen lg:h-[calc(100vh-61px)] bg-gradient-to-b from-af-navy-dark to-af-navy text-white border-r-[3px] border-af-gold flex flex-col p-4 transition-all duration-300 -translate-x-full lg:translate-x-0 shrink-0"
+      >
+        <!-- Header Mobile Sidebar -->
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-af-gold/40 lg:hidden">
+          <div class="flex items-center gap-2">
+            <img
+              src="https://lh3.googleusercontent.com/d/1Zw8z1i2yixH-k6umwcDbOc7Xu6v3HTQl"
+              alt="Logo"
+              class="w-8 h-8 object-contain"
+              onerror="this.onerror=null; this.src='https://placehold.co/48x48/0F2042/F5B11D?text=AF';"
+            >
+            <div>
+              <div class="font-bold text-af-gold text-sm leading-none">SIMHAQ</div>
+              <div class="text-[10px] text-slate-300">SIT &amp; Ponpes Al Firdaus</div>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSidebar()" class="text-white hover:text-af-gold p-1.5" title="Tutup Menu">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Info User Login -->
+        <div id="userInfoBox" class="p-3 rounded-xl bg-white/10 border border-white/15 mb-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-af-gold/20 border border-af-gold flex items-center justify-center text-af-gold shrink-0">
+              <i class="fa-solid fa-user-tie"></i>
+            </div>
+            <div class="min-w-0">
+              <div id="userInfoName" class="text-sm font-bold text-white truncate">-</div>
+              <div id="userInfoRole" class="text-[11px] text-af-gold font-semibold uppercase tracking-wider">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Navigasi -->
+        <nav class="flex-1 space-y-1 overflow-y-auto pr-1">
+          <button type="button" onclick="switchTab('dashboard', this)" data-tab="dashboard" class="nav-item-btn active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-left transition bg-af-navy-light text-af-gold border-l-4 border-af-gold">
+            <i class="fa-solid fa-chart-line w-5 text-center text-af-gold"></i>
             <span>Dashboard</span>
           </button>
-          <button type="button" onclick="switchTab('santri', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-            <i class="fa-solid fa-user-graduate w-5 text-center"></i>
-            <span>Data Santri</span>
+          <button type="button" onclick="switchTab('santri', this)" data-tab="santri" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+            <i class="fa-solid fa-users w-5 text-center text-af-gold"></i>
+            <span>Data Santri (Excel)</span>
           </button>
-          <button type="button" onclick="switchTab('presensi', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-            <i class="fa-solid fa-clipboard-check w-5 text-center"></i>
+          <button type="button" onclick="switchTab('presensi', this)" data-tab="presensi" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+            <i class="fa-solid fa-clipboard-user w-5 text-center text-af-gold"></i>
             <span>Presensi Halaqah</span>
           </button>
-          <button type="button" onclick="switchTab('setoran', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-            <i class="fa-solid fa-book-quran w-5 text-center"></i>
+          <button type="button" onclick="switchTab('setoran', this)" data-tab="setoran" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+            <i class="fa-solid fa-book-quran w-5 text-center text-af-gold"></i>
             <span>Setoran &amp; Murajaah</span>
           </button>
-          <button type="button" onclick="switchTab('laporan', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-            <i class="fa-solid fa-chart-column w-5 text-center"></i>
+          <button type="button" onclick="switchTab('laporan', this)" data-tab="laporan" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+            <i class="fa-solid fa-file-invoice w-5 text-center text-af-gold"></i>
             <span>Laporan Capaian</span>
           </button>
-          <button type="button" onclick="switchTab('tasmi', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-            <i class="fa-solid fa-award w-5 text-center"></i>
+          <button type="button" onclick="switchTab('tasmi', this)" data-tab="tasmi" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+            <i class="fa-solid fa-award w-5 text-center text-af-gold"></i>
             <span>Tasmi' &amp; Sertifikasi</span>
           </button>
-          <button type="button" onclick="switchTab('rapor', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-            <i class="fa-solid fa-scroll w-5 text-center"></i>
+          <button type="button" onclick="switchTab('rapor', this)" data-tab="rapor" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+            <i class="fa-solid fa-scroll w-5 text-center text-af-gold"></i>
             <span>Rapor Hafalan</span>
           </button>
 
           <!-- Menu Khusus Admin -->
-          <div id="adminMenuDivider" class="hidden pt-2 mt-2 border-t border-white/15 space-y-1.5">
-            <div class="px-3.5 text-[10px] font-bold uppercase tracking-wider text-af-gold/80">Administrasi</div>
-            <button type="button" onclick="switchTab('pengaturan', this)" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
-              <i class="fa-solid fa-gear w-5 text-center"></i>
+          <div id="adminMenuDivider" class="hidden pt-3 mt-3 border-t border-white/15">
+            <div class="px-3 text-[10px] uppercase tracking-wider text-slate-400 font-bold mb-1.5">Khusus Admin</div>
+            <button type="button" onclick="switchTab('pengaturan', this)" data-tab="pengaturan" class="nav-item-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-af-navy-light hover:text-af-gold text-left transition">
+              <i class="fa-solid fa-gear w-5 text-center text-af-gold"></i>
               <span>Pengaturan Sistem</span>
             </button>
           </div>
@@ -554,7 +581,7 @@
 
         <!-- Tombol Keluar -->
         <div class="pt-3 mt-3 border-t border-af-gold/30">
-          <button onclick="logout()" class="w-full py-2.5 px-4 rounded-xl border border-white/30 hover:bg-red-600/90 hover:border-red-500 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
+          <button type="button" onclick="logout()" class="w-full py-2.5 px-4 rounded-xl border border-white/30 hover:bg-red-600/90 hover:border-red-500 text-white text-sm font-semibold transition flex items-center justify-center gap-2">
             <i class="fa-solid fa-right-from-bracket text-af-gold"></i> Keluar Sistem
           </button>
         </div>
@@ -3112,7 +3139,10 @@ service cloud.firestore {
       onSetoranHalaqahChange();
       document.getElementById('tasmiTanggalInput').value = getTodayISO();
 
-      renderAllViews();
+      // Pastikan setiap sesi login baru selalu dimulai di tab Dashboard
+      const dashBtn = document.querySelector('.nav-item-btn[data-tab="dashboard"]');
+      switchTab('dashboard', dashBtn);
+
       Swal.fire({
         icon: 'success',
         title: `Selamat Datang, ${found.name}`,
@@ -3640,17 +3670,12 @@ service cloud.firestore {
 
       const now = new Date();
       const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-
-      // Filter dasar: Santri + Periode (dipakai untuk kartu perbandingan 3 waktu halaqah)
-      const bySantriAndPeriode = state.presensi.filter(p => {
-        if (santriId !== 'ALL' && p.idSantri !== santriId) return false;
-        if (meta.days !== null) {
-          const itemDate = parseISODateLocal(p.tanggal);
-          if (!itemDate) return false;
-          const diffDays = Math.floor((todayMid - itemDate) / (1000 * 60 * 60 * 24));
-          if (diffDays < 0 || diffDays > meta.days) return false;
-        }
-        return true;
+      const rows = state.setoran.filter(item => {
+        if (item.idSantri !== idSantri) return false;
+        const itemDate = parseISODateLocal(item.tanggal);
+        if (!itemDate) return false;
+        const diffDays = Math.floor((todayMid - itemDate) / (1000 * 60 * 60 * 24));
+        return diffDays >= 0 && diffDays <= cfg.days;
       });
 
       // Filter lengkap: + Waktu Halaqah
@@ -5015,9 +5040,45 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       `;
     };
 
+    // Daftar lengkap 114 surah Al-Qur'an untuk pencocokan nomor surah otomatis di Rapor Hafalan
+    const QURAN_SURAH_NAMES = [
+      'Al-Fatihah', 'Al-Baqarah', 'Ali Imran', 'An-Nisa', 'Al-Maidah', 'Al-Anam', 'Al-Araf', 'Al-Anfal',
+      'At-Taubah', 'Yunus', 'Hud', 'Yusuf', 'Ar-Rad', 'Ibrahim', 'Al-Hijr', 'An-Nahl',
+      'Al-Isra', 'Al-Kahf', 'Maryam', 'Taha', 'Al-Anbiya', 'Al-Hajj', 'Al-Muminun', 'An-Nur',
+      'Al-Furqan', 'Asy-Syuara', 'An-Naml', 'Al-Qasas', 'Al-Ankabut', 'Ar-Rum', 'Luqman', 'As-Sajdah',
+      'Al-Ahzab', 'Saba', 'Fatir', 'Yasin', 'As-Saffat', 'Sad', 'Az-Zumar', 'Ghafir',
+      'Fussilat', 'Asy-Syura', 'Az-Zukhruf', 'Ad-Dukhan', 'Al-Jasiyah', 'Al-Ahqaf', 'Muhammad', 'Al-Fath',
+      'Al-Hujurat', 'Qaf', 'Az-Zariyat', 'At-Tur', 'An-Najm', 'Al-Qamar', 'Ar-Rahman', 'Al-Waqiah',
+      'Al-Hadid', 'Al-Mujadalah', 'Al-Hasyr', 'Al-Mumtahanah', 'As-Saff', 'Al-Jumuah', 'Al-Munafiqun', 'At-Tagabun',
+      'At-Talaq', 'At-Tahrim', 'Al-Mulk', 'Al-Qalam', 'Al-Haqqah', 'Al-Maarij', 'Nuh', 'Al-Jinn',
+      'Al-Muzzammil', 'Al-Muddassir', 'Al-Qiyamah', 'Al-Insan', 'Al-Mursalat', 'An-Naba', 'An-Naziat', 'Abasa',
+      'At-Takwir', 'Al-Infitar', 'Al-Mutaffifin', 'Al-Insyiqaq', 'Al-Buruj', 'At-Tariq', 'Al-Ala', 'Al-Gasyiyah',
+      'Al-Fajr', 'Al-Balad', 'Asy-Syams', 'Al-Lail', 'Ad-Duha', 'Al-Insyirah', 'At-Tin', 'Al-Alaq',
+      'Al-Qadr', 'Al-Bayyinah', 'Az-Zalzalah', 'Al-Adiyat', 'Al-Qariah', 'At-Takasur', 'Al-Asr', 'Al-Humazah',
+      'Al-Fil', 'Quraisy', 'Al-Maun', 'Al-Kausar', 'Al-Kafirun', 'An-Nasr', 'Al-Lahab', 'Al-Ikhlas',
+      'Al-Falaq', 'An-Nas'
+    ];
+
+    function normalizeSurahKey(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/^(qs\.?|surah|surat)\s*/i, '')
+        .replace(/[^a-z]/g, '');
+    }
+
     function getSurahNo(name) {
-      const map = { 'Al-Baqarah': 2, 'Ali Imran': 3, 'Al-Mulk': 67, 'Al-Qalam': 68, 'Al-Haqqah': 69, 'Al-Maarij': 70, 'Nuh': 71, 'Al-Jinn': 72, 'An-Naba': 78, 'An-Naziat': 79, 'Abasa': 80, 'Al-Ala': 87, 'Al-Fajr': 89 };
-      return map[name] || '-';
+      const target = normalizeSurahKey(name);
+      if (!target) return '-';
+      const idx = QURAN_SURAH_NAMES.findIndex(s => normalizeSurahKey(s) === target);
+      if (idx >= 0) return idx + 1;
+      // Pencocokan parsial jika terdapat variasi ejaan (mis. "Al Kahfi", "Al-Insyirah" / "Asy-Syarh")
+      const aliasMap = { asysyarh: 94, almasad: 111, almumin: 40, alkahfi: 18, alwaqiah: 56, attahrim: 66 };
+      if (aliasMap[target]) return aliasMap[target];
+      const partialIdx = QURAN_SURAH_NAMES.findIndex(s => {
+        const k = normalizeSurahKey(s);
+        return k.includes(target) || target.includes(k);
+      });
+      return partialIdx >= 0 ? partialIdx + 1 : '-';
     }
 
     // =========================================================================
