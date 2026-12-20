@@ -106,25 +106,176 @@
     .login-quote-fade {
       transition: opacity 0.45s ease-in-out, transform 0.45s ease-in-out;
     }
+
+    /* Login Full-Width Presisi Rata Kanan-Kiri & Pas 1 Layar Tanpa Scroll (Skala 100%) */
+    #loginView {
+      padding: 0.625rem;
+    }
+    #loginView #loginCard {
+      width: 100%;
+    }
+    #loginView .login-quote-section {
+      padding: 1rem 1.25rem;
+    }
+    #loginView #loginQuoteBox {
+      min-height: 78px;
+    }
+    #loginView .login-form-panel {
+      padding: 1.5rem 1.5rem;
+    }
+    #loginView .login-logo-box {
+      width: 5.25rem;
+      height: 5.25rem;
+      margin: 0 auto 0.65rem;
+    }
+    #loginView .login-divider {
+      margin: 1rem 0;
+    }
+    #loginView #formLogin {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    #loginView .login-help-box {
+      margin-top: 1rem;
+      padding: 0.75rem 0.875rem;
+    }
+
+    @media (min-width: 640px) {
+      #loginView {
+        padding: 0.75rem 1rem;
+      }
+      #loginView .login-quote-section {
+        padding: 1rem 1.5rem;
+      }
+      #loginView .login-form-panel {
+        padding: 1.75rem 2rem;
+      }
+    }
+
+    /* Desktop/Laptop: Proporsi Slider Jauh Lebih Lebar & Pas 100dvh Tanpa Scroll */
+    @media (min-width: 1024px) {
+      #loginView {
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+        padding: 0.75rem 1rem;
+      }
+      #loginView #loginCard {
+        height: 100%;
+        grid-template-columns: minmax(0, 1fr) 390px;
+      }
+      #loginView .login-form-panel {
+        padding: 1.35rem 1.85rem;
+        height: 100%;
+        overflow-y: auto;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      #loginView {
+        padding: 0.875rem 1.125rem;
+      }
+      #loginView #loginCard {
+        grid-template-columns: minmax(0, 1fr) 430px;
+      }
+    }
+
+    @media (min-width: 1536px) {
+      #loginView {
+        padding: 1rem 1.25rem;
+      }
+      #loginView #loginCard {
+        grid-template-columns: minmax(0, 1fr) 470px;
+      }
+    }
+
+    /* Optimasi Layar Laptop Pendek (mis. 1366x768 / 1280x720 Skala 100%) */
+    @media (min-width: 1024px) and (max-height: 700px) {
+      #loginView {
+        padding: 0.625rem 0.875rem;
+      }
+      #loginView .login-quote-section {
+        padding: 0.75rem 1.25rem;
+      }
+      #loginView #loginQuoteBox {
+        min-height: 64px;
+        gap: 0.25rem;
+      }
+      #loginView .login-form-panel {
+        padding: 0.9rem 1.65rem;
+      }
+      #loginView .login-logo-box {
+        width: 4rem;
+        height: 4rem;
+        margin-bottom: 0.45rem;
+      }
+      #loginView .login-divider {
+        margin: 0.7rem 0;
+      }
+      #loginView #formLogin {
+        gap: 0.6rem;
+      }
+      #loginView #formLogin input {
+        padding-top: 0.5rem;
+        padding-bottom: 0.5rem;
+      }
+      #loginView #btnLogin {
+        padding-top: 0.625rem;
+        padding-bottom: 0.625rem;
+      }
+      #loginView .login-help-box {
+        margin-top: 0.65rem;
+        padding: 0.55rem 0.75rem;
+      }
+    }
+
+    /* Tampilan Lebih Lega untuk Layar Tinggi (Full HD 1080p) */
+    @media (min-width: 1280px) and (min-height: 820px) {
+      #loginView .login-quote-section {
+        padding: 1.25rem 1.75rem;
+      }
+      #loginView #loginQuoteBox {
+        min-height: 96px;
+      }
+      #loginView .login-form-panel {
+        padding: 2.25rem 2.35rem;
+      }
+      #loginView .login-logo-box {
+        width: 6.25rem;
+        height: 6.25rem;
+        margin-bottom: 0.9rem;
+      }
+      #loginView .login-divider {
+        margin: 1.35rem 0;
+      }
+      #loginView #formLogin {
+        gap: 1rem;
+      }
+      #loginView .login-help-box {
+        margin-top: 1.35rem;
+        padding: 0.95rem 1rem;
+      }
+    }
   </style>
 </head>
 <body class="text-slate-800 antialiased overflow-x-hidden">
 
   <!-- ==================== VIEW 1: LOGIN (2 KOLOM: SLIDER KIRI + FORM KANAN) ==================== -->
-  <div id="loginView" class="min-h-screen flex items-center justify-center p-3 sm:p-6 bg-gradient-to-br from-af-navy-dark via-af-navy to-af-navy-light">
-    <div class="w-full max-w-5xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-af-gold/30 grid grid-cols-1 lg:grid-cols-12">
+  <div id="loginView" class="min-h-screen w-full flex items-stretch justify-center bg-gradient-to-br from-af-navy-dark via-af-navy to-af-navy-light">
+    <div id="loginCard" class="w-full bg-white rounded-2xl lg:rounded-3xl shadow-2xl overflow-hidden border border-af-gold/30 grid grid-cols-1">
 
       <!-- SISI KIRI: SLIDER HQ IKHWAN & HQ AKHWAT + SAPAAN OTOMATIS + QUOTES AL-QUR'AN -->
-      <div class="lg:col-span-7 relative flex flex-col justify-between bg-af-navy-dark text-white overflow-hidden min-h-[430px] sm:min-h-[500px] lg:min-h-[600px]">
+      <div class="relative flex flex-col justify-between bg-af-navy-dark text-white overflow-hidden min-h-[380px] sm:min-h-[440px] lg:min-h-0 lg:h-full">
         <!-- Slider Gambar Background -->
-        <div class="relative flex-1 min-h-[260px] sm:min-h-[320px] overflow-hidden">
+        <div class="relative flex-1 min-h-[240px] sm:min-h-[290px] lg:min-h-0 overflow-hidden">
           <!-- Slide 1: HQ Ikhwan.png -->
           <div id="loginSlide-0" class="login-slide absolute inset-0 opacity-100 scale-100 z-10">
             <img
               src="HQ Ikhwan.png"
               alt="Halaqah Qur'an Ikhwan Al Firdaus"
-              class="w-full h-full object-cover"
-              onerror="this.onerror=null; this.src='https://placehold.co/900x600/0F2042/F5B11D?text=HQ+Ikhwan+%E2%80%A2+Al+Firdaus';"
+              class="w-full h-full object-cover object-center"
+              onerror="this.onerror=null; this.src='https://placehold.co/1200x700/0F2042/F5B11D?text=HQ+Ikhwan+%E2%80%A2+Al+Firdaus';"
             >
             <div class="absolute inset-0 bg-gradient-to-b from-af-navy-dark/80 via-af-navy/25 to-af-navy-dark/95"></div>
           </div>
@@ -134,15 +285,15 @@
             <img
               src="HQ Akhwat.png"
               alt="Halaqah Qur'an Akhwat Al Firdaus"
-              class="w-full h-full object-cover"
-              onerror="this.onerror=null; this.src='https://placehold.co/900x600/1A365D/F5B11D?text=HQ+Akhwat+%E2%80%A2+Al+Firdaus';"
+              class="w-full h-full object-cover object-center"
+              onerror="this.onerror=null; this.src='https://placehold.co/1200x700/1A365D/F5B11D?text=HQ+Akhwat+%E2%80%A2+Al+Firdaus';"
             >
             <div class="absolute inset-0 bg-gradient-to-b from-af-navy-dark/80 via-af-navy/25 to-af-navy-dark/95"></div>
           </div>
 
           <!-- Overlay Atas: Sapaan Waktu Otomatis & Label Slide -->
-          <div class="relative z-20 p-5 sm:p-6 flex flex-wrap items-start justify-between gap-2">
-            <div class="backdrop-blur-md bg-af-navy-dark/65 border border-af-gold/40 rounded-2xl px-4 py-2.5 shadow-lg">
+          <div class="relative z-20 px-4 sm:px-5 lg:px-6 pt-4 sm:pt-5 flex flex-wrap items-start justify-between gap-2">
+            <div class="backdrop-blur-md bg-af-navy-dark/65 border border-af-gold/40 rounded-2xl px-4 py-2 shadow-lg">
               <div class="flex items-center gap-2 text-af-gold font-extrabold text-sm sm:text-base">
                 <i id="loginGreetingIcon" class="fa-solid fa-sun"></i>
                 <span id="loginGreetingTitle">Assalamu'alaikum, Selamat Pagi</span>
@@ -159,7 +310,7 @@
           </div>
 
           <!-- Kontrol Navigasi Slider -->
-          <div class="absolute inset-x-0 bottom-4 z-20 px-5 sm:px-6 flex items-center justify-between">
+          <div class="absolute inset-x-0 bottom-3.5 z-20 px-4 sm:px-5 lg:px-6 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <button type="button" onclick="goToLoginSlide(0)" id="slideDot-0" class="w-7 h-2 rounded-full bg-af-gold transition-all" title="HQ Ikhwan"></button>
               <button type="button" onclick="goToLoginSlide(1)" id="slideDot-1" class="w-2.5 h-2 rounded-full bg-white/40 hover:bg-white/70 transition-all" title="HQ Akhwat"></button>
@@ -176,8 +327,8 @@
         </div>
 
         <!-- Bagian Bawah Kiri: Quotes & Hikmah Penguatan Al-Qur'an -->
-        <div class="relative z-20 bg-gradient-to-r from-af-navy-dark via-af-navy to-af-navy-dark border-t-2 border-af-gold/60 p-5 sm:p-6">
-          <div class="flex items-center justify-between gap-2 mb-2.5">
+        <div id="loginQuoteSection" class="login-quote-section relative z-20 bg-gradient-to-r from-af-navy-dark via-af-navy to-af-navy-dark border-t-2 border-af-gold/60 shrink-0">
+          <div class="flex items-center justify-between gap-2 mb-2">
             <span id="loginQuoteCategory" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-af-gold/20 text-af-gold border border-af-gold/40">
               <i class="fa-solid fa-book-quran"></i> Hadits Shahih
             </span>
@@ -191,9 +342,9 @@
             </div>
           </div>
 
-          <div id="loginQuoteBox" class="login-quote-fade space-y-2 min-h-[104px] flex flex-col justify-center">
-            <p id="loginQuoteArabic" dir="rtl" class="text-right text-base sm:text-lg font-semibold text-af-gold/95 leading-relaxed"></p>
-            <p id="loginQuoteText" class="text-xs sm:text-sm text-slate-100 italic leading-relaxed">
+          <div id="loginQuoteBox" class="login-quote-fade flex flex-col justify-center gap-1.5">
+            <p id="loginQuoteArabic" dir="rtl" class="text-right text-sm sm:text-base xl:text-lg font-semibold text-af-gold/95 leading-relaxed"></p>
+            <p id="loginQuoteText" class="text-xs sm:text-[13px] xl:text-sm text-slate-100 italic leading-relaxed">
               "Sebaik-baik kalian adalah orang yang mempelajari Al-Qur'an dan mengajarkannya."
             </p>
             <div id="loginQuoteSource" class="text-[11px] sm:text-xs font-bold text-af-gold">
@@ -204,10 +355,10 @@
       </div>
 
       <!-- SISI KANAN: LOGIN MULTIUSER (USERNAME & PASSWORD) -->
-      <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-center bg-white">
-        <div class="text-center">
+      <div class="login-form-panel flex flex-col justify-center bg-white lg:border-l lg:border-slate-200/80 min-h-0">
+        <div class="text-center w-full">
           <!-- Logo Al Firdaus dengan Fallback -->
-          <div class="w-24 h-24 mx-auto mb-3.5 flex items-center justify-center rounded-2xl bg-slate-50 p-2 shadow-inner border border-slate-100">
+          <div class="login-logo-box flex items-center justify-center rounded-2xl bg-slate-50 p-2 shadow-inner border border-slate-100">
             <img
               src="https://lh3.googleusercontent.com/d/1Zw8z1i2yixH-k6umwcDbOc7Xu6v3HTQl"
               alt="Logo Al Firdaus"
@@ -216,11 +367,11 @@
             >
           </div>
 
-          <h1 class="text-2xl font-extrabold text-af-navy tracking-tight">SIMHAQ AL FIRDAUS</h1>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">SIT &amp; Ponpes Al Firdaus Bandarlampung</p>
+          <h1 class="text-xl xl:text-2xl font-extrabold text-af-navy tracking-tight leading-tight">SIMHAQ AL FIRDAUS</h1>
+          <p class="text-xs sm:text-[13px] text-slate-500 mt-0.5">SIT &amp; Ponpes Al Firdaus Bandarlampung</p>
 
           <!-- Badge Login Multiuser & Status Koneksi -->
-          <div class="mt-3 flex flex-wrap items-center justify-center gap-1.5">
+          <div class="mt-2.5 flex flex-wrap items-center justify-center gap-1.5">
             <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-af-navy/10 text-af-navy border border-af-navy/15">
               <i class="fa-solid fa-users text-af-gold"></i> Login Multiuser
             </span>
@@ -230,11 +381,11 @@
           </div>
         </div>
 
-        <div class="h-0.5 bg-gradient-to-r from-transparent via-af-gold to-transparent my-5"></div>
+        <div class="login-divider h-0.5 w-full bg-gradient-to-r from-transparent via-af-gold to-transparent"></div>
 
-        <form id="formLogin" class="text-left space-y-4">
+        <form id="formLogin" class="text-left w-full">
           <div>
-            <label class="block text-sm font-semibold text-af-navy mb-1.5">Username</label>
+            <label class="block text-xs sm:text-sm font-semibold text-af-navy mb-1">Username</label>
             <div class="relative">
               <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-af-navy/70">
                 <i class="fa-solid fa-user"></i>
@@ -251,7 +402,7 @@
           </div>
 
           <div>
-            <label class="block text-sm font-semibold text-af-navy mb-1.5">Password</label>
+            <label class="block text-xs sm:text-sm font-semibold text-af-navy mb-1">Password</label>
             <div class="relative">
               <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-af-navy/70">
                 <i class="fa-solid fa-lock"></i>
@@ -278,14 +429,14 @@
           <button
             type="submit"
             id="btnLogin"
-            class="w-full py-3 rounded-xl bg-af-navy hover:bg-af-navy-dark text-white hover:text-af-gold font-bold text-sm shadow-lg shadow-af-navy/20 transition flex items-center justify-center gap-2"
+            class="w-full py-2.5 sm:py-3 rounded-xl bg-af-navy hover:bg-af-navy-dark text-white hover:text-af-gold font-bold text-sm shadow-lg shadow-af-navy/20 transition flex items-center justify-center gap-2 mt-1"
           >
             <i class="fa-solid fa-right-to-bracket"></i> MASUK SISTEM
           </button>
         </form>
 
         <!-- Pemberitahuan Bantuan Lupa Username / Password -->
-        <div class="mt-5 p-3.5 rounded-2xl bg-af-gold-light/70 border border-af-gold/40 text-left text-xs text-slate-700 flex items-start gap-2.5">
+        <div class="login-help-box w-full rounded-2xl bg-af-gold-light/70 border border-af-gold/40 text-left text-[11px] sm:text-xs text-slate-700 flex items-start gap-2.5">
           <div class="w-7 h-7 rounded-full bg-af-navy text-af-gold flex items-center justify-center shrink-0 mt-0.5">
             <i class="fa-solid fa-headset text-xs"></i>
           </div>
