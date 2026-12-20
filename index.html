@@ -1841,7 +1841,7 @@ service cloud.firestore {
                 </div>
                 <div class="p-3 rounded-xl bg-white border border-slate-200">
                   <div class="font-bold text-af-navy mb-1">5. Agar Semua Orang Langsung Terhubung</div>
-                  Isi form konfigurasi di bawah untuk uji coba di perangkat ini, lalu klik <strong>Salin FIREBASE_CONFIG</strong> dan tempel ke bagian atas skrip file <strong>SIMHAQ.html</strong> sebelum di-hosting gratis ke <strong>Firebase Hosting / GitHub Pages / Netlify</strong>.
+                  Isi form konfigurasi di bawah untuk uji coba di perangkat ini, lalu klik <strong>Salin firebaseConfig</strong> dan tempel ke bagian atas skrip file <strong>index.html / SIMHAQ.html</strong> sebelum di-hosting gratis ke <strong>Firebase Hosting / GitHub Pages / Netlify</strong>.
                 </div>
               </div>
             </div>
@@ -1899,7 +1899,7 @@ service cloud.firestore {
                   <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Sinkronkan Semua Data
                 </button>
                 <button type="button" onclick="copyFirebaseConfigConst()" class="px-4 py-2.5 rounded-xl bg-af-gold hover:bg-af-gold-hover text-af-navy-dark font-bold text-xs sm:text-sm shadow-sm transition">
-                  <i class="fa-regular fa-copy mr-1.5"></i> Salin FIREBASE_CONFIG
+                  <i class="fa-regular fa-copy mr-1.5"></i> Salin firebaseConfig
                 </button>
                 <button type="button" onclick="resetCustomFirebaseConfig()" class="px-4 py-2.5 rounded-xl bg-white border border-red-300 text-red-600 hover:bg-red-50 font-semibold text-xs sm:text-sm transition">
                   <i class="fa-solid fa-rotate-left mr-1.5"></i> Reset Konfigurasi
@@ -2033,21 +2033,21 @@ service cloud.firestore {
     // =========================================================================
     // 1. STATE GLOBAL & KONFIGURASI FIREBASE
     // =========================================================================
+    // Namespace path data di Firestore (berbeda dengan appId di dalam firebaseConfig)
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'simhaq-alfirdaus-v2';
 
     // LINK APLIKASI TASMI' EKSTERNAL (Silakan sisipkan URL Aplikasi Tasmi' Anda di dalam tanda kutip berikut)
     const TASMI_APP_URL = "";
 
-    // KONFIGURASI FIREBASE MANDIRI (Untuk Online Permanen Semua Pengguna & Semua Perangkat)
-    // Tempel nilai dari Firebase Console -> Project Settings -> Your apps -> Web App (</>)
-    // Selama apiKey & projectId di bawah diisi, semua orang yang membuka web otomatis terhubung ke Firestore Anda!
-    const FIREBASE_CONFIG = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
+    // KONFIGURASI FIREBASE MANDIRI (Format sama persis dengan Firebase Console)
+    // Semua pengguna & perangkat yang membuka file ini otomatis terhubung ke Firestore simhaq-al-firdaus
+    const firebaseConfig = {
+      apiKey: "AIzaSyCSU1Z1wqtNhwOq998BhW9FcGkbFtAsFOk",
+      authDomain: "simhaq-al-firdaus.firebaseapp.com",
+      projectId: "simhaq-al-firdaus",
+      storageBucket: "simhaq-al-firdaus.firebasestorage.app",
+      messagingSenderId: "395888517956",
+      appId: "1:395888517956:web:f9bbcc094025087ec82d11"
     };
 
     const FIREBASE_CONFIG_STORAGE_KEY = 'simhaq_firebase_config_v1';
@@ -2377,8 +2377,8 @@ service cloud.firestore {
       if (customConfig && customConfig.apiKey && customConfig.projectId) {
         return { config: customConfig, source: 'Form Pengaturan (Perangkat Ini)' };
       }
-      if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
-        return { config: FIREBASE_CONFIG, source: 'Konstanta FIREBASE_CONFIG (Online Permanen)' };
+      if (firebaseConfig.apiKey && firebaseConfig.projectId) {
+        return { config: firebaseConfig, source: 'Konstanta firebaseConfig (Online Permanen)' };
       }
       const savedLocal = loadLocalFirebaseConfig();
       if (savedLocal) {
@@ -4095,33 +4095,33 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
         const nowTs = Date.now();
         for (const s of list) {
           const record = {
-            tanggal,
-            jam,
-            halaqah: `Halaqah ${halaqah}`,
-            sesi,
-            idSantri: s.id,
-            namaSantri: s.nama,
-            kelas: s.kelas,
-            jenjang: s.jenjang,
-            kelompok: s.kelompok,
-            status: state.draftPresensiStatus[s.id] || 'Hadir',
-            penginput: state.currentUser ? state.currentUser.name : 'Admin',
-            tahunPelajaran: state.settings.activeYear,
-            createdAt: nowTs
-          };
+      const snippet = `    const firebaseConfig = {\n` +
+        `      apiKey: "${target.apiKey || ''}",\n` +
+        `      authDomain: "${target.authDomain || ''}",\n` +
+        `      projectId: "${target.projectId || ''}",\n` +
+        `      storageBucket: "${target.storageBucket || ''}",\n` +
+        `      messagingSenderId: "${target.messagingSenderId || ''}",\n` +
+        `      appId: "${target.appId || ''}"\n` +
+        `    };`;
+      copyTextSafe(snippet, 'firebaseConfig Tersalin!', 'Ganti blok firebaseConfig di dalam file index.html / SIMHAQ.html sebelum di-upload ke hosting.');
+    };
 
-          if (db && firebaseUser) {
-            await addDoc(getColRef('presensi'), record);
-          } else {
-            state.presensi.push({ docId: `pre-${nowTs}-${s.id}`, ...record });
-          }
-        }
+    window.handleSaveCustomFirebase = async function (e) {
+      e.preventDefault();
+      const cfg = readFirebaseFormConfig();
+      if (!cfg.apiKey || !cfg.projectId) {
+        Swal.fire({ icon: 'warning', title: 'Konfigurasi Belum Lengkap', text: 'Minimal isi API Key dan Project ID.', confirmButtonColor: '#0F2042' });
+        return;
+      }
 
-        renderAllViews();
+      Swal.fire({ title: 'Menghubungkan ke Firebase...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      saveLocalFirebaseConfig(cfg);
+      const res = await initFirebase(cfg);
+      if (res && res.ok) {
         Swal.fire({
           icon: 'success',
-          title: 'Presensi Tersimpan!',
-          text: `${list.length} data kehadiran (${halaqah} - ${sesi}, jam ${jam}) berhasil disimpan.`,
+          title: 'Berhasil Terhubung ke Firestore!',
+          text: `Project aktif: ${res.projectId}. Konfigurasi tersimpan di perangkat ini. Agar semua pengguna otomatis terhubung, salin & tempel firebaseConfig ke file index.html / SIMHAQ.html.`,
           confirmButtonColor: '#0F2042'
         });
       } catch (err) {
