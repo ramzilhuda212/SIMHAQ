@@ -474,7 +474,7 @@
           <div class="flex items-center gap-2 text-[11px] text-slate-300">
             <span id="navbarTahunPelajaran" class="truncate">TP: 2026/2027 - Ganjil</span>
             <span id="navbarSyncStatus" class="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
-              <i class="fa-solid fa-cloud-check"></i> Online
+              <i class="fa-solid fa-cloud"></i> Online
             </span>
           </div>
         </div>
@@ -2543,7 +2543,7 @@ service cloud.firestore {
       if (isOnline) {
         if (loginBadge) {
           loginBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-          loginBadge.innerHTML = `<i class="fa-solid fa-cloud-check"></i> ${text}`;
+          loginBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${text}`;
         }
         if (navBadge) {
           navBadge.className = 'hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
@@ -4094,34 +4094,42 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
       try {
         const nowTs = Date.now();
         for (const s of list) {
+          // Susun catatan presensi per santri untuk sesi & halaqah yang dipilih
           const record = {
-      const snippet = `    const firebaseConfig = {\n` +
-        `      apiKey: "${target.apiKey || ''}",\n` +
-        `      authDomain: "${target.authDomain || ''}",\n` +
-        `      projectId: "${target.projectId || ''}",\n` +
-        `      storageBucket: "${target.storageBucket || ''}",\n` +
-        `      messagingSenderId: "${target.messagingSenderId || ''}",\n` +
-        `      appId: "${target.appId || ''}"\n` +
-        `    };`;
-      copyTextSafe(snippet, 'firebaseConfig Tersalin!', 'Ganti blok firebaseConfig di dalam file index.html / SIMHAQ.html sebelum di-upload ke hosting.');
-    };
+            tanggal,
+            jam,
+            halaqah: `Halaqah ${halaqah}`,
+            sesi,
+            idSantri: s.id,
+            namaSantri: s.nama,
+            kelas: s.kelas,
+            jenjang: s.jenjang,
+            kelompok: s.kelompok || 'Reguler',
+            status: state.draftPresensiStatus[s.id] || 'Hadir',
+            penginput: state.currentUser ? state.currentUser.name : 'Admin',
+            tahunPelajaran: state.settings.activeYear,
+            createdAt: nowTs
+          };
 
-    window.handleSaveCustomFirebase = async function (e) {
-      e.preventDefault();
-      const cfg = readFirebaseFormConfig();
-      if (!cfg.apiKey || !cfg.projectId) {
-        Swal.fire({ icon: 'warning', title: 'Konfigurasi Belum Lengkap', text: 'Minimal isi API Key dan Project ID.', confirmButtonColor: '#0F2042' });
-        return;
-      }
+          if (db && firebaseUser) {
+            await addDoc(getColRef('presensi'), record);
+          } else {
+            state.presensi.push({ docId: `pre-${nowTs}-${s.id}`, ...record });
+          }
+        }
 
-      Swal.fire({ title: 'Menghubungkan ke Firebase...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-      saveLocalFirebaseConfig(cfg);
-      const res = await initFirebase(cfg);
-      if (res && res.ok) {
+        // Kosongkan status sementara & perbarui tampilan
+        state.draftPresensiStatus = {};
+        if (!db || !firebaseUser) {
+          renderAllViews();
+        } else {
+          renderPresensiInputTable();
+        }
+
         Swal.fire({
           icon: 'success',
-          title: 'Berhasil Terhubung ke Firestore!',
-          text: `Project aktif: ${res.projectId}. Konfigurasi tersimpan di perangkat ini. Agar semua pengguna otomatis terhubung, salin & tempel firebaseConfig ke file index.html / SIMHAQ.html.`,
+          title: 'Presensi Tersimpan!',
+          text: `Presensi ${list.length} santri pada Halaqah ${halaqah} (${sesi}) pukul ${jam} berhasil dicatat.`,
           confirmButtonColor: '#0F2042'
         });
       } catch (err) {
@@ -5280,7 +5288,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
         Swal.fire({ icon: 'warning', title: 'Konfigurasi Kosong', text: 'Isi terlebih dahulu kolom API Key & Project ID.', confirmButtonColor: '#0F2042' });
         return;
       }
-      const snippet = `    const FIREBASE_CONFIG = {\n` +
+      const snippet = `    const firebaseConfig = {\n` +
         `      apiKey: "${target.apiKey || ''}",\n` +
         `      authDomain: "${target.authDomain || ''}",\n` +
         `      projectId: "${target.projectId || ''}",\n` +
@@ -5288,7 +5296,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
         `      messagingSenderId: "${target.messagingSenderId || ''}",\n` +
         `      appId: "${target.appId || ''}"\n` +
         `    };`;
-      copyTextSafe(snippet, 'FIREBASE_CONFIG Tersalin!', 'Ganti blok FIREBASE_CONFIG di dalam file SIMHAQ.html sebelum di-upload ke hosting.');
+      copyTextSafe(snippet, 'firebaseConfig Tersalin!', 'Ganti blok firebaseConfig di dalam file SIMHAQ.html sebelum di-upload ke hosting.');
     };
 
     window.handleSaveCustomFirebase = async function (e) {
@@ -5306,7 +5314,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
         Swal.fire({
           icon: 'success',
           title: 'Berhasil Terhubung ke Firestore!',
-          text: `Project aktif: ${res.projectId}. Konfigurasi tersimpan di perangkat ini. Agar semua pengguna otomatis terhubung, salin & tempel FIREBASE_CONFIG ke file SIMHAQ.html.`,
+          text: `Project aktif: ${res.projectId}. Konfigurasi tersimpan di perangkat ini. Agar semua pengguna otomatis terhubung, salin & tempel firebaseConfig ke file SIMHAQ.html.`,
           confirmButtonColor: '#0F2042'
         });
       } else {
