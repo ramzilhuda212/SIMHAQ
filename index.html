@@ -1760,27 +1760,110 @@
             <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
               <div>
                 <h3 class="text-base sm:text-lg font-bold text-af-navy flex items-center gap-2">
-                  <i class="fa-solid fa-fire text-orange-500"></i> Konfigurasi Integrasi Firebase Cloud
+                  <i class="fa-solid fa-fire text-orange-500"></i> Konfigurasi Integrasi Firebase Cloud &amp; Firestore
                 </h3>
-                <p class="text-xs text-slate-500">Aplikasi berjalan 100% online menggunakan Firebase Firestore tanpa Google Apps Script</p>
+                <p class="text-xs text-slate-500">Mode full online menggunakan Firebase Paket Spark (Gratis Selamanya tanpa kartu kredit)</p>
               </div>
-              <span id="fbStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <i class="fa-solid fa-circle-check"></i> Terhubung ke Firebase
+              <span id="fbStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                <i class="fa-solid fa-circle-notch fa-spin"></i> Memeriksa Koneksi...
               </span>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
-              <div><span class="font-bold text-slate-500 uppercase">Project ID Aktif:</span> <span id="fbActiveProject" class="font-mono font-bold text-af-navy ml-1">-</span></div>
-              <div><span class="font-bold text-slate-500 uppercase">App Namespace:</span> <span id="fbActiveAppId" class="font-mono font-bold text-af-navy ml-1">-</span></div>
-              <div><span class="font-bold text-slate-500 uppercase">Auth UID:</span> <span id="fbActiveUid" class="font-mono font-bold text-af-navy ml-1">-</span></div>
-              <div><span class="font-bold text-slate-500 uppercase">Mode Sinkronisasi:</span> <span class="font-semibold text-emerald-700 ml-1">Real-time Cloud Sync (onSnapshot)</span></div>
+            <!-- Banner Diagnosa Koneksi / Error Bahasa Indonesia -->
+            <div id="fbDiagnosticBanner" class="hidden rounded-2xl p-3.5 border text-xs sm:text-sm flex items-start gap-2.5">
+              <i id="fbDiagnosticIcon" class="fa-solid fa-circle-info mt-0.5 text-base shrink-0"></i>
+              <div id="fbDiagnosticText" class="leading-relaxed"></div>
             </div>
 
+            <!-- Ringkasan Status Koneksi Aktif -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div><span class="font-bold text-slate-500 uppercase">Project ID Aktif:</span> <span id="fbActiveProject" class="font-mono font-bold text-af-navy ml-1">-</span></div>
+              <div><span class="font-bold text-slate-500 uppercase">App Namespace:</span> <span id="fbActiveAppId" class="font-mono font-bold text-af-navy ml-1">-</span></div>
+              <div><span class="font-bold text-slate-500 uppercase">Sumber Konfigurasi:</span> <span id="fbActiveSource" class="font-semibold text-af-navy ml-1">-</span></div>
+              <div><span class="font-bold text-slate-500 uppercase">Auth UID:</span> <span id="fbActiveUid" class="font-mono font-bold text-af-navy ml-1">-</span></div>
+              <div><span class="font-bold text-slate-500 uppercase">Total Dokumen:</span> <span id="fbTotalDocsCount" class="font-bold text-emerald-700 ml-1">0 dokumen</span></div>
+              <div><span class="font-bold text-slate-500 uppercase">Path Firestore:</span> <span id="fbActivePath" class="font-mono text-[11px] font-semibold text-slate-700 ml-1">artifacts/simhaq-alfirdaus-v2/public/data/</span></div>
+            </div>
+
+            <!-- Panduan Ringkas Setup Firestore (Gratis Paket Spark) -->
+            <div class="rounded-2xl border border-af-gold/50 bg-af-gold-light/60 p-4 sm:p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h4 class="text-sm font-extrabold text-af-navy flex items-center gap-2">
+                  <i class="fa-solid fa-route text-af-gold"></i> Panduan Setup Firebase Firestore (Gratis Selamanya — Paket Spark)
+                </h4>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                  Gratis: 50K baca • 20K tulis/hari • 1 GiB
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700">
+                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-af-navy mb-1">1. Buat Project &amp; Aktifkan Anonymous Auth</div>
+                  Buka <strong>console.firebase.google.com</strong> → <strong>Create project</strong> (pilih paket <strong>Spark / Gratis</strong>). Masuk ke <strong>Build → Authentication → Get started → Sign-in method → Anonymous → Enable → Save</strong>.
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-af-navy mb-1">2. Buat Database Cloud Firestore</div>
+                  Buka <strong>Build → Firestore Database → Create database</strong> → pilih lokasi <strong>asia-southeast2 (Jakarta)</strong> agar akses cepat → pilih <strong>Start in production mode</strong> → klik <strong>Create</strong>.
+                </div>
+              </div>
+
+              <!-- Box Aturan Keamanan Firestore Rules Siap Salin -->
+              <div class="bg-slate-900 rounded-xl p-3.5 text-slate-100 space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-af-gold">
+                    <i class="fa-solid fa-shield-halved mr-1"></i> 3. Aturan Keamanan (Firestore Database → Tab Rules → Publish)
+                  </span>
+                  <button type="button" onclick="copyFirestoreRules()" class="px-3 py-1 rounded-lg bg-af-gold hover:bg-af-gold-hover text-af-navy-dark text-[11px] font-extrabold transition">
+                    <i class="fa-regular fa-copy mr-1"></i> Salin Rules
+                  </button>
+                </div>
+                <pre id="firestoreRulesCode" class="text-[11px] font-mono text-emerald-300 overflow-x-auto leading-relaxed">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /artifacts/simhaq-alfirdaus-v2/public/data/{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}</pre>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-700">
+                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-af-navy mb-1">4. Struktur 7 Koleksi Otomatis</div>
+                  Anda <strong>tidak perlu membuat koleksi manual</strong>. Begitu terhubung, sistem otomatis membuat:
+                  <code class="font-mono text-[11px] bg-slate-100 px-1 rounded">users</code>,
+                  <code class="font-mono text-[11px] bg-slate-100 px-1 rounded">santri</code>,
+                  <code class="font-mono text-[11px] bg-slate-100 px-1 rounded">presensi</code>,
+                  <code class="font-mono text-[11px] bg-slate-100 px-1 rounded">setoran</code>,
+                  <code class="font-mono text-[11px] bg-slate-100 px-1 rounded">tasmi</code>,
+                  <code class="font-mono text-[11px] bg-slate-100 px-1 rounded">archives</code>, &amp;
+                  <code class="font-mono text-[11px] bg-slate-100 px-1 rounded">settings</code>.
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                  <div class="font-bold text-af-navy mb-1">5. Agar Semua Orang Langsung Terhubung</div>
+                  Isi form konfigurasi di bawah untuk uji coba di perangkat ini, lalu klik <strong>Salin FIREBASE_CONFIG</strong> dan tempel ke bagian atas skrip file <strong>SIMHAQ.html</strong> sebelum di-hosting gratis ke <strong>Firebase Hosting / GitHub Pages / Netlify</strong>.
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Tempel Cepat & Input Konfigurasi Firebase -->
             <form id="formFirebaseConfig" onsubmit="handleSaveCustomFirebase(event)" class="space-y-4">
-              <div class="text-xs font-bold text-af-navy uppercase tracking-wide">Konfigurasi Project Firebase Kustom (Opsional)</div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-dashed border-af-navy/30 space-y-2">
+                <label class="block text-xs font-bold text-af-navy uppercase">
+                  <i class="fa-solid fa-wand-magic-sparkles text-af-gold mr-1"></i> Tempel Otomatis dari Firebase Console (Opsional)
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <textarea id="fbPasteRaw" rows="3" placeholder="Tempel langsung teks const firebaseConfig = { apiKey: &quot;...&quot;, ... }; dari Project Settings → Web App" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-mono outline-none focus:border-af-navy"></textarea>
+                  <button type="button" onclick="parseAndFillFirebaseConfig()" class="px-4 py-2 rounded-xl bg-af-navy/10 hover:bg-af-navy text-af-navy hover:text-af-gold border border-af-navy/20 text-xs font-bold transition shrink-0">
+                    <i class="fa-solid fa-bolt mr-1"></i> Ekstrak Otomatis
+                  </button>
+                </div>
+              </div>
+
+              <div class="text-xs font-bold text-af-navy uppercase tracking-wide">Detail Konfigurasi Web App Firebase</div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">API Key</label>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">API Key *</label>
                   <input type="text" id="fbApiKey" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:border-af-navy">
                 </div>
                 <div>
@@ -1788,12 +1871,12 @@
                   <input type="text" id="fbAuthDomain" placeholder="project-id.firebaseapp.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:border-af-navy">
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 mb-1">Project ID</label>
+                  <label class="block text-xs font-semibold text-slate-600 mb-1">Project ID *</label>
                   <input type="text" id="fbProjectId" placeholder="project-id" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:border-af-navy">
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-600 mb-1">Storage Bucket</label>
-                  <input type="text" id="fbStorageBucket" placeholder="project-id.appspot.com" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:border-af-navy">
+                  <input type="text" id="fbStorageBucket" placeholder="project-id.firebasestorage.app" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-mono outline-none focus:border-af-navy">
                 </div>
                 <div>
                   <label class="block text-xs font-semibold text-slate-600 mb-1">Messaging Sender ID</label>
@@ -1807,12 +1890,25 @@
 
               <div class="flex flex-wrap gap-2 pt-2">
                 <button type="submit" class="px-5 py-2.5 rounded-xl bg-af-navy hover:bg-af-navy-dark text-white hover:text-af-gold font-bold text-xs sm:text-sm shadow-sm transition">
-                  <i class="fa-solid fa-plug-circle-check mr-1.5 text-af-gold"></i> Simpan &amp; Hubungkan Konfigurasi
+                  <i class="fa-solid fa-plug-circle-check mr-1.5 text-af-gold"></i> Simpan &amp; Hubungkan
+                </button>
+                <button type="button" onclick="testFirebaseConnection()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                  <i class="fa-solid fa-stethoscope mr-1.5"></i> Uji Koneksi
                 </button>
                 <button type="button" onclick="syncAllDataNow()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
-                  <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Sinkronkan Data Sekarang
+                  <i class="fa-solid fa-cloud-arrow-up mr-1.5"></i> Sinkronkan Semua Data
+                </button>
+                <button type="button" onclick="copyFirebaseConfigConst()" class="px-4 py-2.5 rounded-xl bg-af-gold hover:bg-af-gold-hover text-af-navy-dark font-bold text-xs sm:text-sm shadow-sm transition">
+                  <i class="fa-regular fa-copy mr-1.5"></i> Salin FIREBASE_CONFIG
+                </button>
+                <button type="button" onclick="resetCustomFirebaseConfig()" class="px-4 py-2.5 rounded-xl bg-white border border-red-300 text-red-600 hover:bg-red-50 font-semibold text-xs sm:text-sm transition">
+                  <i class="fa-solid fa-rotate-left mr-1.5"></i> Reset Konfigurasi
                 </button>
               </div>
+              <p class="text-[11px] text-slate-500">
+                <i class="fa-solid fa-lightbulb text-af-gold mr-1"></i>
+                <strong>Tips Hemat Kuota Gratis:</strong> Manfaatkan menu <strong>Arsip Tahunan</strong> di akhir semester/tahun pelajaran agar dokumen aktif tetap ringan sehingga kuota 50.000 baca/hari Paket Spark selalu mencukupi. Segera ganti password default akun setelah terhubung online.
+              </p>
             </form>
           </div>
         </section>
@@ -1942,10 +2038,28 @@
     // LINK APLIKASI TASMI' EKSTERNAL (Silakan sisipkan URL Aplikasi Tasmi' Anda di dalam tanda kutip berikut)
     const TASMI_APP_URL = "";
 
+    // KONFIGURASI FIREBASE MANDIRI (Untuk Online Permanen Semua Pengguna & Semua Perangkat)
+    // Tempel nilai dari Firebase Console -> Project Settings -> Your apps -> Web App (</>)
+    // Selama apiKey & projectId di bawah diisi, semua orang yang membuka web otomatis terhubung ke Firestore Anda!
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const FIREBASE_CONFIG_STORAGE_KEY = 'simhaq_firebase_config_v1';
+
     let firebaseApp = null;
     let db = null;
     let auth = null;
     let firebaseUser = null;
+    let activeFirebaseConfig = null;
+    let activeFirebaseSource = '-';
+    let firebaseDiagnostic = null;
+    let firebaseFormPrefilled = false;
     let unsubscribers = [];
 
     // Data awal (seed) untuk akun pengguna dan santri jika database masih kosong
@@ -2185,55 +2299,239 @@
     }
 
     function getDocRef(colName, docId) {
-      return doc(db, 'artifacts', appId, 'public', 'data', colName, docId);
+      const safeId = String(docId || `doc-${Date.now()}`).replace(/\//g, '-');
+      return doc(db, 'artifacts', appId, 'public', 'data', colName, safeId);
+    }
+
+    // Helper aman localStorage agar tidak error di iframe/sandbox ketat
+    function loadLocalFirebaseConfig() {
+      try {
+        const raw = localStorage.getItem(FIREBASE_CONFIG_STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+      } catch (_) {}
+      return null;
+    }
+
+    function saveLocalFirebaseConfig(cfg) {
+      try {
+        localStorage.setItem(FIREBASE_CONFIG_STORAGE_KEY, JSON.stringify(cfg));
+      } catch (_) {}
+    }
+
+    function clearLocalFirebaseConfig() {
+      try {
+        localStorage.removeItem(FIREBASE_CONFIG_STORAGE_KEY);
+      } catch (_) {}
+    }
+
+    // Terjemahkan kode error Firebase ke panduan Bahasa Indonesia yang mudah diikuti
+    function diagnoseFirebaseError(err) {
+      const code = String(err?.code || '');
+      const msg = String(err?.message || err || 'Terjadi kesalahan koneksi.');
+
+      if (code.includes('operation-not-allowed')) {
+        return {
+          code,
+          title: 'Anonymous Auth Belum Diaktifkan',
+          message: 'Buka Firebase Console → Build → Authentication → Sign-in method → klik Anonymous → Aktifkan (Enable) → Save.'
+        };
+      }
+      if (code.includes('configuration-not-found')) {
+        return {
+          code,
+          title: 'Firebase Authentication Belum Disiapkan',
+          message: 'Buka Firebase Console → Build → Authentication → klik tombol "Get started", lalu aktifkan metode Sign-in Anonymous.'
+        };
+      }
+      if (code.includes('permission-denied')) {
+        return {
+          code,
+          title: 'Akses Database Firestore Ditolak',
+          message: 'Buka Firebase Console → Firestore Database → tab Rules → salin & tempel Firestore Rules di panel ini lalu klik Publish.'
+        };
+      }
+      if (code.includes('invalid-api-key')) {
+        return {
+          code,
+          title: 'API Key Tidak Valid',
+          message: 'Periksa kembali nilai apiKey dari Firebase Console → Project Settings → Your apps (Web App).'
+        };
+      }
+      if (code.includes('project-not-found') || code.includes('network-request-failed')) {
+        return {
+          code,
+          title: 'Gagal Terhubung ke Server Firebase',
+          message: `Periksa koneksi internet dan pastikan Project ID sudah benar. Detail: ${msg}`
+        };
+      }
+      return {
+        code: code || 'unknown',
+        title: 'Kendala Koneksi Firebase',
+        message: msg
+      };
+    }
+
+    function resolveFirebaseConfig(customConfig = null) {
+      if (customConfig && customConfig.apiKey && customConfig.projectId) {
+        return { config: customConfig, source: 'Form Pengaturan (Perangkat Ini)' };
+      }
+      if (FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
+        return { config: FIREBASE_CONFIG, source: 'Konstanta FIREBASE_CONFIG (Online Permanen)' };
+      }
+      const savedLocal = loadLocalFirebaseConfig();
+      if (savedLocal) {
+        return { config: savedLocal, source: 'Penyimpanan Lokal (localStorage)' };
+      }
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          const envCfg = JSON.parse(__firebase_config);
+          if (envCfg && envCfg.projectId) {
+            return { config: envCfg, source: 'Lingkungan Preview Otomatis' };
+          }
+        } catch (_) {}
+      }
+      return { config: null, source: 'Belum Dikonfigurasi' };
+    }
+
+    function refreshFirebaseDiagnosticUI() {
+      const projEl = document.getElementById('fbActiveProject');
+      const appEl = document.getElementById('fbActiveAppId');
+      const srcEl = document.getElementById('fbActiveSource');
+      const uidEl = document.getElementById('fbActiveUid');
+      const pathEl = document.getElementById('fbActivePath');
+      const countEl = document.getElementById('fbTotalDocsCount');
+      const banner = document.getElementById('fbDiagnosticBanner');
+      const iconEl = document.getElementById('fbDiagnosticIcon');
+      const textEl = document.getElementById('fbDiagnosticText');
+
+      if (projEl) projEl.textContent = activeFirebaseConfig?.projectId || '-';
+      if (appEl) appEl.textContent = appId;
+      if (srcEl) srcEl.textContent = activeFirebaseSource || '-';
+      if (uidEl) uidEl.textContent = firebaseUser ? firebaseUser.uid : '-';
+      if (pathEl) pathEl.textContent = `artifacts/${appId}/public/data/`;
+
+      if (countEl) {
+        const totalDocs = state.users.length + state.santri.length + state.presensi.length +
+          state.setoran.length + state.tasmi.length + state.archives.length + 1;
+        countEl.textContent = `${totalDocs} dokumen aktif`;
+      }
+
+      if (banner && iconEl && textEl) {
+        if (!firebaseDiagnostic) {
+          banner.classList.add('hidden');
+        } else {
+          banner.classList.remove('hidden');
+          const isOk = firebaseDiagnostic.type === 'ok';
+          const isWarn = firebaseDiagnostic.type === 'warn';
+          banner.className = `rounded-2xl p-3.5 border text-xs sm:text-sm flex items-start gap-2.5 ${
+            isOk
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : isWarn
+              ? 'bg-amber-50 border-amber-200 text-amber-800'
+              : 'bg-red-50 border-red-200 text-red-800'
+          }`;
+          iconEl.className = `mt-0.5 text-base shrink-0 ${
+            isOk ? 'fa-solid fa-circle-check text-emerald-600' : isWarn ? 'fa-solid fa-triangle-exclamation text-amber-600' : 'fa-solid fa-circle-xmark text-red-600'
+          }`;
+          textEl.innerHTML = `<div class="font-bold">${firebaseDiagnostic.title}</div><div class="mt-0.5">${firebaseDiagnostic.message}</div>`;
+        }
+      }
+
+      // Isi form konfigurasi sekali saat pertama dimuat agar tidak mengganggu saat Admin mengetik
+      if (!firebaseFormPrefilled && activeFirebaseConfig && document.getElementById('fbApiKey')) {
+        const isEnv = activeFirebaseSource === 'Lingkungan Preview Otomatis';
+        if (!isEnv) {
+          fillFirebaseFormInputs(activeFirebaseConfig);
+        }
+        firebaseFormPrefilled = true;
+      }
+    }
+
+    function fillFirebaseFormInputs(cfg) {
+      if (!cfg) return;
+      const map = {
+        fbApiKey: cfg.apiKey,
+        fbAuthDomain: cfg.authDomain,
+        fbProjectId: cfg.projectId,
+        fbStorageBucket: cfg.storageBucket,
+        fbMessagingSenderId: cfg.messagingSenderId,
+        fbAppId: cfg.appId
+      };
+      Object.entries(map).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val || '';
+      });
     }
 
     async function initFirebase(customConfig = null) {
       try {
-        // Bersihkan listener lama
+        // Bersihkan listener & app lama sebelum inisialisasi ulang
         unsubscribers.forEach(fn => { try { fn(); } catch (_) {} });
         unsubscribers = [];
+        db = null;
+        auth = null;
+        firebaseUser = null;
 
-        let config = customConfig;
-        if (!config && typeof __firebase_config !== 'undefined' && __firebase_config) {
-          config = JSON.parse(__firebase_config);
-        }
+        const { config, source } = resolveFirebaseConfig(customConfig);
+        activeFirebaseConfig = config;
+        activeFirebaseSource = source;
 
         if (!config || !config.projectId) {
+          firebaseDiagnostic = {
+            type: 'warn',
+            title: 'Berjalan dalam Mode Lokal (Belum Terhubung ke Firestore)',
+            message: 'Ikuti 5 langkah panduan di bawah lalu masukkan konfigurasi Firebase Web App Anda agar data tersimpan online dan bisa diakses siapapun.'
+          };
           updateConnectionBadges(false, 'Mode Lokal (Belum terhubung Firebase)');
-          return;
+          refreshFirebaseDiagnosticUI();
+          return { ok: false, message: 'Konfigurasi Firebase belum diisi.' };
         }
 
-        // Hapus app lama jika ganti konfigurasi kustom
-        if (getApps().length > 0) {
-          await deleteApp(getApps()[0]);
+        // Hapus seluruh app Firebase lama jika berpindah project
+        for (const existingApp of getApps()) {
+          try { await deleteApp(existingApp); } catch (_) {}
         }
 
         firebaseApp = initializeApp(config);
         db = getFirestore(firebaseApp);
         auth = getAuth(firebaseApp);
 
-        // RULE 3: Auth dulu sebelum query Firestore
-        if (!customConfig && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+        // RULE 3: Autentikasi terlebih dahulu sebelum membaca/menulis Firestore
+        const isEnvConfig = source === 'Lingkungan Preview Otomatis';
+        if (isEnvConfig && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
           await signInWithCustomToken(auth, __initial_auth_token);
         } else {
           await signInAnonymously(auth);
         }
         firebaseUser = auth.currentUser;
 
-        updateConnectionBadges(true, 'Firebase Online');
-        document.getElementById('fbActiveProject').textContent = config.projectId || '-';
-        document.getElementById('fbActiveAppId').textContent = appId;
-        document.getElementById('fbActiveUid').textContent = firebaseUser ? firebaseUser.uid : '-';
-
-        // Seed data awal jika koleksi users/santri masih kosong
+        // Seed data awal jika database baru/kosong
         await seedInitialDataIfEmpty();
 
         // Pasang listener realtime pada seluruh koleksi
         attachRealtimeListeners();
+
+        firebaseDiagnostic = {
+          type: 'ok',
+          title: `Terhubung Penuh ke Firestore (${config.projectId})`,
+          message: `Semua perubahan data otomatis tersinkronisasi real-time via Firebase. Sumber: ${source}.`
+        };
+        updateConnectionBadges(true, 'Firebase Online');
+        refreshFirebaseDiagnosticUI();
+        return { ok: true, projectId: config.projectId };
       } catch (err) {
         console.error('Firebase Init Error:', err);
-        updateConnectionBadges(false, 'Offline / Gagal Koneksi');
+        const diag = diagnoseFirebaseError(err);
+        firebaseDiagnostic = {
+          type: 'err',
+          title: diag.title,
+          message: diag.message
+        };
+        updateConnectionBadges(false, diag.title);
+        refreshFirebaseDiagnosticUI();
+        return { ok: false, title: diag.title, message: diag.message, code: diag.code };
       }
     }
 
@@ -2265,7 +2563,7 @@
           navBadge.innerHTML = `<i class="fa-solid fa-wifi"></i> Lokal`;
         }
         if (fbBadge) {
-          fbBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200';
+          fbBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200';
           fbBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${text}`;
         }
       }
@@ -2273,29 +2571,42 @@
 
     async function seedInitialDataIfEmpty() {
       if (!firebaseUser || !db) return;
-      try {
-        const userSnap = await getDocs(getColRef('users'));
-        if (userSnap.empty) {
-          for (const u of SEED_USERS) {
-            await setDoc(getDocRef('users', u.id), u);
-          }
+      const setSnap = await getDocs(getColRef('settings'));
+      const alreadyInitialized = !setSnap.empty;
+
+      const userSnap = await getDocs(getColRef('users'));
+      if (userSnap.empty) {
+        for (const u of SEED_USERS) {
+          await setDoc(getDocRef('users', u.id), u);
         }
+      }
+
+      if (!alreadyInitialized) {
         const santriSnap = await getDocs(getColRef('santri'));
         if (santriSnap.empty) {
           for (const s of SEED_SANTRI) {
             await setDoc(getDocRef('santri', s.id), s);
           }
         }
-        const setSnap = await getDocs(getColRef('settings'));
-        if (setSnap.empty) {
-          await setDoc(getDocRef('settings', 'main'), {
-            activeYear: state.settings.activeYear,
-            years: state.settings.years
-          });
-        }
-      } catch (e) {
-        console.warn('Seed check skipped:', e.message);
+        await setDoc(getDocRef('settings', 'main'), {
+          activeYear: state.settings.activeYear,
+          years: state.settings.years,
+          initialized: true,
+          updatedAt: Date.now()
+        });
       }
+    }
+
+    function handleFirestoreListenerError(colName, err) {
+      console.error(`Error snapshot ${colName}:`, err);
+      const diag = diagnoseFirebaseError(err);
+      firebaseDiagnostic = {
+        type: 'err',
+        title: `Gangguan Koleksi "${colName}": ${diag.title}`,
+        message: diag.message
+      };
+      updateConnectionBadges(false, diag.title);
+      refreshFirebaseDiagnosticUI();
     }
 
     function attachRealtimeListeners() {
@@ -2322,8 +2633,9 @@
               state[key] = list;
             }
             if (state.currentUser) renderAllViews();
+            else refreshFirebaseDiagnosticUI();
           },
-          (err) => console.error(`Error snapshot ${name}:`, err)
+          (err) => handleFirestoreListenerError(name, err)
         );
         unsubscribers.push(unsub);
       });
@@ -2339,8 +2651,9 @@
             }
           });
           if (state.currentUser) renderSettingsUI();
+          else refreshFirebaseDiagnosticUI();
         },
-        (err) => console.error('Error snapshot settings:', err)
+        (err) => handleFirestoreListenerError('settings', err)
       );
       unsubscribers.push(unsubSet);
     }
@@ -4667,6 +4980,9 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
           </tr>
         `).join('');
       }
+
+      // 4. Perbarui status diagnosa & jumlah dokumen aktif pada panel Firebase
+      refreshFirebaseDiagnosticUI();
     }
 
     // CRUD Akun (Admin)
@@ -4892,9 +5208,30 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
     };
 
     // Integrasi Firebase Kustom (Admin)
-    window.handleSaveCustomFirebase = async function (e) {
-      e.preventDefault();
-      const cfg = {
+    function copyTextSafe(text, title, message) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        const ok = document.execCommand('copy');
+        if (ok) {
+          Swal.fire({ icon: 'success', title, text: message, timer: 1900, showConfirmButton: false });
+        } else {
+          Swal.fire({ icon: 'warning', title: 'Gagal Menyalin', text: 'Silakan blok dan salin teks secara manual.', confirmButtonColor: '#0F2042' });
+        }
+      } catch (err) {
+        Swal.fire({ icon: 'warning', title: 'Gagal Menyalin', text: err.message, confirmButtonColor: '#0F2042' });
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function readFirebaseFormConfig() {
+      return {
         apiKey: document.getElementById('fbApiKey').value.trim(),
         authDomain: document.getElementById('fbAuthDomain').value.trim(),
         projectId: document.getElementById('fbProjectId').value.trim(),
@@ -4902,26 +5239,158 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
         messagingSenderId: document.getElementById('fbMessagingSenderId').value.trim(),
         appId: document.getElementById('fbAppId').value.trim()
       };
+    }
+
+    window.parseAndFillFirebaseConfig = function () {
+      const raw = document.getElementById('fbPasteRaw')?.value || '';
+      if (!raw.trim()) {
+        Swal.fire({ icon: 'info', title: 'Kolom Masih Kosong', text: 'Tempel terlebih dahulu snippet firebaseConfig dari Firebase Console.', confirmButtonColor: '#0F2042' });
+        return;
+      }
+      const keys = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId'];
+      const extracted = {};
+      let foundCount = 0;
+      keys.forEach(k => {
+        const re = new RegExp(`["']?${k}["']?\\s*:\\s*["'\`]([^"'\`]+)["'\`]`);
+        const m = raw.match(re);
+        if (m && m[1]) {
+          extracted[k] = m[1].trim();
+          foundCount++;
+        }
+      });
+
+      if (foundCount === 0 || !extracted.apiKey || !extracted.projectId) {
+        Swal.fire({ icon: 'warning', title: 'Format Tidak Dikenali', text: 'Pastikan teks yang ditempel memuat apiKey dan projectId dari Firebase Console.', confirmButtonColor: '#0F2042' });
+        return;
+      }
+
+      fillFirebaseFormInputs(extracted);
+      Swal.fire({ icon: 'success', title: `${foundCount} Kolom Terisi Otomatis!`, text: 'Silakan klik tombol "Simpan & Hubungkan" untuk menghubungkan ke Firestore.', confirmButtonColor: '#0F2042' });
+    };
+
+    window.copyFirestoreRules = function () {
+      const rules = document.getElementById('firestoreRulesCode')?.textContent || '';
+      copyTextSafe(rules, 'Firestore Rules Tersalin!', 'Tempel di Firebase Console → Firestore Database → tab Rules → klik Publish.');
+    };
+
+    window.copyFirebaseConfigConst = function () {
+      const cfg = readFirebaseFormConfig();
+      const target = (cfg.apiKey && cfg.projectId) ? cfg : activeFirebaseConfig;
+      if (!target || !target.apiKey || !target.projectId) {
+        Swal.fire({ icon: 'warning', title: 'Konfigurasi Kosong', text: 'Isi terlebih dahulu kolom API Key & Project ID.', confirmButtonColor: '#0F2042' });
+        return;
+      }
+      const snippet = `    const FIREBASE_CONFIG = {\n` +
+        `      apiKey: "${target.apiKey || ''}",\n` +
+        `      authDomain: "${target.authDomain || ''}",\n` +
+        `      projectId: "${target.projectId || ''}",\n` +
+        `      storageBucket: "${target.storageBucket || ''}",\n` +
+        `      messagingSenderId: "${target.messagingSenderId || ''}",\n` +
+        `      appId: "${target.appId || ''}"\n` +
+        `    };`;
+      copyTextSafe(snippet, 'FIREBASE_CONFIG Tersalin!', 'Ganti blok FIREBASE_CONFIG di dalam file SIMHAQ.html sebelum di-upload ke hosting.');
+    };
+
+    window.handleSaveCustomFirebase = async function (e) {
+      e.preventDefault();
+      const cfg = readFirebaseFormConfig();
       if (!cfg.apiKey || !cfg.projectId) {
         Swal.fire({ icon: 'warning', title: 'Konfigurasi Belum Lengkap', text: 'Minimal isi API Key dan Project ID.', confirmButtonColor: '#0F2042' });
         return;
       }
 
       Swal.fire({ title: 'Menghubungkan ke Firebase...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-      await initFirebase(cfg);
-      Swal.fire({ icon: 'success', title: 'Konfigurasi Diterapkan!', text: `Terhubung ke Project: ${cfg.projectId}`, confirmButtonColor: '#0F2042' });
+      saveLocalFirebaseConfig(cfg);
+      const res = await initFirebase(cfg);
+      if (res && res.ok) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Berhasil Terhubung ke Firestore!',
+          text: `Project aktif: ${res.projectId}. Konfigurasi tersimpan di perangkat ini. Agar semua pengguna otomatis terhubung, salin & tempel FIREBASE_CONFIG ke file SIMHAQ.html.`,
+          confirmButtonColor: '#0F2042'
+        });
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: res?.title || 'Gagal Terhubung ke Firebase',
+          text: res?.message || 'Periksa kembali konfigurasi dan pengaturan Firebase Console Anda.',
+          confirmButtonColor: '#0F2042'
+        });
+      }
+    };
+
+    window.testFirebaseConnection = async function () {
+      if (!db || !firebaseUser) {
+        Swal.fire({ icon: 'warning', title: 'Belum Terhubung', text: 'Isi konfigurasi Firebase lalu klik Simpan & Hubungkan terlebih dahulu.', confirmButtonColor: '#0F2042' });
+        return;
+      }
+      Swal.fire({ title: 'Menguji baca/tulis Firestore...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const snap = await getDocs(getColRef('settings'));
+        const statusMsg = `Koneksi baca Firestore berhasil (${snap.size} dokumen konfigurasi ditemukan) pada project ${activeFirebaseConfig?.projectId}.`;
+        firebaseDiagnostic = { type: 'ok', title: 'Uji Koneksi Berhasil', message: statusMsg };
+        refreshFirebaseDiagnosticUI();
+        Swal.fire({ icon: 'success', title: 'Koneksi Sehat!', text: statusMsg, confirmButtonColor: '#0F2042' });
+      } catch (err) {
+        const diag = diagnoseFirebaseError(err);
+        firebaseDiagnostic = { type: 'err', title: diag.title, message: diag.message };
+        refreshFirebaseDiagnosticUI();
+        Swal.fire({ icon: 'error', title: diag.title, text: diag.message, confirmButtonColor: '#0F2042' });
+      }
+    };
+
+    window.resetCustomFirebaseConfig = async function () {
+      const res = await Swal.fire({
+        icon: 'warning',
+        title: 'Reset Konfigurasi Kustom?',
+        text: 'Konfigurasi yang tersimpan di browser ini akan dihapus dan kembali ke bawaan file/preview.',
+        showCancelButton: true,
+        confirmButtonText: 'Ya, Reset',
+        cancelButtonText: 'Batal',
+        confirmButtonColor: '#dc2626'
+      });
+      if (!res.isConfirmed) return;
+
+      clearLocalFirebaseConfig();
+      firebaseFormPrefilled = false;
+      fillFirebaseFormInputs({});
+      const pasteEl = document.getElementById('fbPasteRaw');
+      if (pasteEl) pasteEl.value = '';
+      await initFirebase(null);
+      Swal.fire({ icon: 'success', title: 'Konfigurasi Direset', timer: 1400, showConfirmButton: false });
     };
 
     window.syncAllDataNow = async function () {
       if (!db || !firebaseUser) {
-        Swal.fire({ icon: 'warning', title: 'Belum Terhubung', text: 'Firebase belum aktif.', confirmButtonColor: '#0F2042' });
+        Swal.fire({ icon: 'warning', title: 'Belum Terhubung', text: 'Firebase belum aktif. Hubungkan terlebih dahulu pada form di atas.', confirmButtonColor: '#0F2042' });
         return;
       }
-      Swal.fire({ title: 'Menyinkronkan ke Cloud...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
-      for (const u of state.users) await setDoc(getDocRef('users', u.docId || u.id), u);
-      for (const s of state.santri) await setDoc(getDocRef('santri', s.docId || s.id), s);
-      await saveSettingsToCloud();
-      Swal.fire({ icon: 'success', title: 'Sinkronisasi Selesai!', timer: 1400, showConfirmButton: false });
+      Swal.fire({ title: 'Menyinkronkan seluruh data ke Firestore...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        const syncMap = [
+          { col: 'users', list: state.users, prefix: 'usr' },
+          { col: 'santri', list: state.santri, prefix: 'snt' },
+          { col: 'presensi', list: state.presensi, prefix: 'pre' },
+          { col: 'setoran', list: state.setoran, prefix: 'set' },
+          { col: 'tasmi', list: state.tasmi, prefix: 'tsm' },
+          { col: 'archives', list: state.archives, prefix: 'arc' }
+        ];
+
+        let totalSynced = 0;
+        for (const group of syncMap) {
+          for (let i = 0; i < group.list.length; i++) {
+            const { docId, ...cleanData } = group.list[i];
+            const targetId = docId || cleanData.id || `${group.prefix}-${Date.now()}-${i}`;
+            await setDoc(getDocRef(group.col, targetId), cleanData);
+            totalSynced++;
+          }
+        }
+        await saveSettingsToCloud();
+        Swal.fire({ icon: 'success', title: 'Sinkronisasi Selesai!', text: `${totalSynced} dokumen & pengaturan berhasil disinkronkan ke Firestore.`, confirmButtonColor: '#0F2042' });
+      } catch (err) {
+        const diag = diagnoseFirebaseError(err);
+        Swal.fire({ icon: 'error', title: diag.title, text: diag.message, confirmButtonColor: '#0F2042' });
+      }
     };
 
     // =========================================================================
